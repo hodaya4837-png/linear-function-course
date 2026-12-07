@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><script>window.LFC_CHAPTER=2;</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שיפוע - פרק 2</title>
+
+  
+  
+
+  <style>
+    /* =========================================================
+       עיצוב גלובלי 
+       ========================================================= */
+    :root {
+      --bg: #FAF8F2;
+      --card: #ffffff;
+      --ink: #231c18;
+      --muted: #7f746d;
+      --line: #efe9e4;
+
+      --accent: #326FA8; 
+      --accent2: #3bb3c8; 
+
+      --good: #1f7a4f;
+      --goodBg: #e9fbf2;
+      --bad: #b02a2a;
+      --badBg: #fff0f0;
+
+      --yellow: #f4c542;
+      --yellowBg: #fff8de;
+      --purple: #326FA8;
+      --purpleBg: #EAF3FA;
+      --blue: #3bb3c8;
+      --blueBg: #eaf8fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-title {
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.2em;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+      justify-content: center;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 2px solid var(--line);
+      color: var(--ink);
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .tabPanel {
+      display: none;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tabPanel.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Layout */
+    .instruction-text {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      color: var(--muted);
+    }
+    
+    .analogy-box {
+      background: var(--purpleBg);
+      border-right: 4px solid var(--purple);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      color: var(--ink);
+      font-size: 1.1em;
+    }
+
+    .analogy-box ul {
+      margin-top: 15px;
+      margin-bottom: 0;
+      padding-right: 20px;
+    }
+
+    .analogy-box li {
+      margin-bottom: 8px;
+    }
+
+    /* Representation Card */
+    .representation-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+
+    /* Table Styles */
+    .table-container {
+      position: relative;
+      width: 320px;
+      margin: 40px auto;
+      direction: ltr;
+    }
+    table.slope-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      table-layout: fixed;
+    }
+    table.slope-tbl th, table.slope-tbl td {
+      border: 2px solid var(--line);
+      padding: 12px 0;
+      text-align: center;
+      font-size: 1.2em;
+      font-weight: bold;
+      font-family: monospace;
+    }
+    table.slope-tbl th { background: var(--bg); color: var(--muted); font-family: 'Heebo', sans-serif;}
+    
+    .table-arrow {
+      position: absolute;
+      font-weight: bold;
+      font-size: 1.1em;
+      opacity: 0;
+      transition: opacity 0.5s;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .table-arrow-x { color: #d49a00; } 
+    .table-arrow-y { color: var(--good); } 
+
+    /* Interactive Steps */
+    .slope-layout {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 25px;
+      align-items: flex-start;
+      margin-top: 25px;
+    }
+    .graph-side {
+      flex: 1;
+      text-align: center;
+      min-width: 320px;
+    }
+    .steps-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 250px;
+    }
+    .interactive-step {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: right;
+    }
+    .interactive-step.active {
+      border-color: var(--accent);
+      background: var(--purpleBg);
+    }
+    .interactive-step.completed .step-title::before {
+      content: '✔';
+      color: var(--good);
+      margin-left: 8px;
+    }
+    .step-title { font-weight: bold; font-size: 1.1em; }
+    .step-desc { font-size: 0.9em; color: var(--muted); }
+
+    .formula-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 20px;
+      border: 2px dashed var(--accent2);
+    }
+    .c-height { color: var(--good); }
+    .c-width { color: #d49a00; }
+
+    /* Practice */
+    .feedback {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      display: none;
+    }
+    .feedback.good { display: block; background: var(--goodBg); color: var(--good); }
+    .feedback.bad { display: block; background: var(--badBg); color: var(--bad); }
+
+    .status-tag {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+    }
+    .status-positive { background-color: #e9fbf2; color: #1f7a4f; border: 2px solid #1f7a4f; }
+    .status-negative { background-color: #fff0f0; color: #b02a2a; border: 2px solid #b02a2a; }
+    .status-zero { background-color: #EAF3FA; color: #326FA8; border: 2px solid #326FA8; }
+
+    canvas {
+      background-color: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      max-width: 100%;
+    }
+    
+    .btn {
+      background: var(--accent2);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .math-ltr { direction: ltr; display: inline-block; font-family: monospace; }
+    .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; font-size: 0.8em;}
+    .fraction > span:first-child { border-bottom: 2px solid currentColor; padding: 0 4px; }
+
+    /* --- PRACTICE TAB STYLES --- */
+    .quiz-container {
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 30px;
+      margin-top: 20px;
+      text-align: center;
+      position: relative;
+    }
+    .progress-bar-container {
+      width: 100%; background: var(--line); border-radius: 10px; height: 10px; margin-bottom: 20px; overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; background: var(--accent); width: 0%; transition: width 0.3s;
+    }
+    .quiz-question-title { font-size: 1.3em; font-weight: bold; margin-bottom: 20px; color: var(--accent); }
+    .practice-input-area { margin-top: 30px; display: flex; justify-content: center; gap: 15px; align-items: center; }
+    .practice-input { padding: 10px; font-size: 1.2em; border: 2px solid var(--line); border-radius: 8px; width: 100px; text-align: center; font-family: monospace; direction: ltr; }
+    .hint-box { background: var(--yellowBg); border: 2px dashed var(--yellow); padding: 15px; border-radius: 8px; margin-top: 20px; display: none; font-weight: bold; color: var(--ink); text-align: right; }
+    .hint-btn { background: var(--yellow); color: var(--ink); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: opacity 0.2s; }
+    .hint-btn:hover { opacity: 0.8; }
+  </style>
+<style>/* Layout-only additions: original lesson text, colors and activities are preserved. */
+canvas{max-width:100%;height:auto}img,video{max-width:100%;height:auto}svg{max-width:100%}button,input,select,textarea{max-width:100%}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3bb3c8;outline-offset:3px}.container{min-width:0}
+@media(max-width:600px){
+ body{padding:12px!important;overflow-x:visible!important}.container{padding:0!important;max-width:100%}
+ .tab-content,.tabPanel{padding:18px 14px!important}.card{padding:18px 14px!important}
+ .tabs,.tabs-nav,.tabs-wrapper{gap:8px!important;margin-bottom:18px!important}
+ .tab,.tab-btn{padding:10px 12px!important;min-width:0!important;font-size:1rem!important;flex:1 1 auto}
+ h1.page-title,.header-title,header h1{font-size:1.7rem!important;line-height:1.4;margin-top:16px!important;margin-bottom:20px!important}
+ .graph-side,.steps-side,.split-col,.representation-card{min-width:0!important;max-width:100%;flex-basis:100%}
+ div[style*="min-width: 250px"],div[style*="min-width:250px"],div[style*="min-width: 280px"],div[style*="min-width:280px"]{min-width:0!important;max-width:100%;flex-basis:100%!important}
+ .table-container{max-width:calc(100% - 36px)}
+ .canvas-wrapper{max-width:100%;overflow-x:auto}
+ input:not([type=range]),select,textarea{font-size:16px!important}input[type=range]{min-height:32px}
+ .math,.math-ltr{max-width:100%;overflow-x:auto;vertical-align:middle}
+}
+@media(max-width:600px){
+ .visual-side,.split-visual,.split-info,.match-column{min-width:0!important;max-width:100%;flex-basis:100%}
+ div[style*="min-width: 300px"],div[style*="min-width:300px"]{min-width:0!important;max-width:100%;flex-basis:100%!important}
+ div[style*="minmax(300px"],div[style*="minmax(280px"]{grid-template-columns:minmax(0,1fr)!important}
+ .machine-area{padding:16px!important}.machine-flow{justify-content:flex-start!important}
+ #q1-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ table{max-width:100%}.table-t2e input{width:100%;min-width:0}
+}
+</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap');
+</style>
+<script>/* Small algebra parser. No eval or execution of student input. */
+(function(root){
+const add=(a,b,s=1)=>a.map((v,i)=>v+s*b[i]),scalar=a=>Math.abs(a[1])+Math.abs(a[2])<1e-12;
+function parse(value){let s=String(value).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\s]/g,'').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').toLowerCase();if(!s||s.length>180)throw Error('input');let t=s.match(/(?:\d+(?:\.\d*)?|\.\d+)|[xy()+*/-]/g)||[];if(t.join('')!==s)throw Error('syntax');let i=0;
+function atom(){let q=t[i++];if(q==='+')return atom();if(q==='-')return atom().map(v=>-v);if(q==='('){let r=sum();if(t[i++]!==')')throw Error('parentheses');return r}if(q==='x')return[0,1,0];if(q==='y')return[0,0,1];if(q!==undefined&&/^\d|^\./.test(q))return[Number(q),0,0];throw Error('atom')}
+function product(){let a=atom();while(i<t.length){let op=t[i],implicit=/^(?:x|y|\()$/.test(op);if(op!=='*'&&op!=='/'&&!implicit)break;if(!implicit)i++;let b=atom();if(op==='/'){if(!scalar(b)||Math.abs(b[0])<1e-12)throw Error('division');a=a.map(v=>v/b[0])}else{if(!scalar(a)&&!scalar(b))throw Error('nonlinear');a=scalar(a)?b.map(v=>v*a[0]):a.map(v=>v*b[0])}}return a}
+function sum(){let a=product();while(t[i]==='+'||t[i]==='-'){let op=t[i++];a=add(a,product(),op==='+'?1:-1)}return a}
+let a=sum();if(i!==t.length||a.some(v=>!Number.isFinite(v)))throw Error('end');return a}
+const near=(a,b)=>Math.abs(a-b)<1e-8;
+function expr(a,b){try{const x=parse(a),y=parse(b);return x.every((v,i)=>near(v,y[i]))}catch{return false}}
+function equation(s){let a=String(s).split('=');if(a.length!==2)throw Error('equals');return add(parse(a[0]),parse(a[1]),-1)}
+function equivalent(a,b){try{let x=equation(a),y=equation(b),j=y.findIndex(v=>!near(v,0));if(j<0||near(x[j],0))return false;let scale=x[j]/y[j];return x.every((v,i)=>near(v,y[i]*scale))}catch{return false}}
+function number(s){try{let a=parse(s);return scalar(a)?a[0]:NaN}catch{return NaN}}
+root.CourseMath={parse,expr,equivalent,number,near};if(typeof module!=='undefined')module.exports=root.CourseMath;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<style>:root{--bg:#FAF8F2;--card:#fff;--ink:#243341;--muted:#596875;--line:#dfe6ec;--accent:#326FA8;--accent-light:#EAF3FA;--accent2:#287f92;--accent2-light:#edf7f9;--purple:#326FA8;--purpleBg:#EAF3FA;--blue:#287f92;--blueBg:#edf7f9}
+body,button,input,select,textarea{font-family:'Heebo',sans-serif!important}body{background:var(--bg)!important;color:var(--ink)!important;font-size:16px}
+h1,h2,h3,.header-title,.page-title,header{text-align:right!important;color:#234E70}h1,.page-title,header h1,.header-title{font-size:2rem!important;font-weight:700!important;line-height:1.35;margin:20px 0 24px!important;letter-spacing:0}h2{font-size:1.45rem!important;line-height:1.4}h3{font-size:1.15rem}.card-title{color:#234E70}
+.tabs,.tabs-nav,.tabs-wrapper{justify-content:flex-start!important;background:#eaf0f5;border:1px solid #dfe6ec;border-radius:12px;padding:6px;gap:4px!important;box-shadow:none!important}
+.tab,.tab-btn{background:transparent!important;border:0!important;border-radius:8px!important;box-shadow:none!important;color:#234E70!important;padding:10px 15px!important;font:500 16px 'Heebo',sans-serif!important;min-width:0!important;transform:none!important}
+.tab.active,.tab-btn.active{background:#326FA8!important;color:#fff!important}.tab:hover,.tab-btn:hover{background:#dce9f3!important}.tab.active:hover,.tab-btn.active:hover{background:#285e90!important}
+.tabPanel,.tab-content,.card{box-shadow:none!important;border:1px solid #dfe6ec;border-radius:14px!important}.tabPanel,.tab-content{padding:28px!important}.card{padding:24px!important}.btn,button{min-height:42px}.btn{border-radius:9px!important;box-shadow:none!important}.btn:hover{transform:none!important}input,select{border-radius:8px!important}input[aria-invalid=true]{border-color:#b02a2a!important;background:#fff0f0!important}.feedback{white-space:pre-line}.feedback.good{background:#e9fbf2;color:#175d3c}.feedback.bad{background:#fff0f0;color:#922424}
+.machine-area{background:#EAF3FA!important;border:1px solid #ccddea!important;border-radius:14px!important}.machine-part{box-shadow:none!important;border:1px solid #ccddea!important;border-radius:10px!important}.machine-core{border:2px solid #326FA8!important}.machine-arrow{font-size:0!important;display:grid;place-items:center}.machine-arrow:after{content:'←';font-size:26px;color:#326FA8}.machine-area+p,#tab-explain>p{text-align:right!important}.m-steps-box{max-width:100%}
+.range-controls{display:flex;direction:ltr;align-items:center;gap:10px;width:100%;max-width:620px;margin:8px auto;touch-action:pan-y}.range-controls button{width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:9px;font-size:24px}.range-controls input[type=range]{appearance:auto!important;-webkit-appearance:auto!important;flex:1;min-width:40px;width:auto!important;max-width:100%;height:44px!important;margin:0!important;touch-action:pan-y;accent-color:#326FA8;position:relative;z-index:1;cursor:pointer}.range-controls output{font-size:16px;font-weight:700;min-width:32px;color:#234E70}.range-controls button:disabled{opacity:.4;cursor:default}.table-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain}.table-scroll:focus-visible{outline:2px solid var(--accent)}.mobile-stages{display:none}
+.extra-practice{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}.extra-practice article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0}.extra-practice label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.extra-practice input{font:inherit;direction:ltr;text-align:left;padding:10px;border:1px solid var(--line);width:min(100%,280px);max-width:100%}.extra-practice button{font:inherit;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--accent);color:#fff}.extra-practice summary{cursor:pointer;color:#234E70;padding:10px 0}.extra-practice .extra-feedback{padding:12px;border-radius:8px;margin:12px 0;line-height:1.6}.extra-practice .solution{border-right:3px solid var(--accent);padding:0 14px;margin:12px 0}.extra-practice .mathline{direction:ltr;text-align:left;display:block;padding:3px 0}.practice-option{font:inherit;color:inherit;text-align:right;width:100%;cursor:pointer}
+@media(max-width:700px){
+ .tabs,.tabs-nav,.tabs-wrapper{display:none!important}.mobile-stages{display:flex;gap:8px;align-items:center;margin:16px 0}.mobile-stages select{min-width:0;flex:1;font:500 16px 'Heebo',sans-serif;background:#326FA8;color:white;border:0;padding:10px}.mobile-stages button{background:#fff;color:#234E70;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}.mobile-stages button:disabled{opacity:.4}
+ h1,.page-title,header h1,.header-title{font-size:1.7rem!important;margin:12px 0 18px!important}.tabPanel,.tab-content,.card{padding:18px 14px!important}
+ .machine-flow{flex-direction:column!important;align-items:stretch!important;overflow:visible!important;gap:8px!important}.machine-part,.machine-core{min-width:0!important;width:100%!important;flex:auto!important;padding:16px!important}.machine-arrow:after{content:'↓'}.machine-part h4{margin-bottom:8px!important}.machine-area{padding:12px!important}.machine-flow .btn{max-width:300px!important;margin:auto}.output-bubble{margin:auto}.table-container{max-width:calc(100% - 36px)}.visual-side,.graph-side,.steps-side,.split-info,.split-visual{min-width:0!important;flex-basis:100%!important}
+ .graph-container{max-width:100%;min-width:0}.range-controls{gap:6px}.range-controls output{min-width:28px}.extra-practice article{padding:16px}.extra-practice label{display:block}.extra-practice input{display:block;margin-top:6px}
+}
+
+/* Explicit mathematical direction and real tables in independent practice. */
+.extra-practice .exercise-math{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:500}
+.extra-practice .exercise-prompt{display:block;flex-basis:100%;line-height:1.7}
+.extra-practice .exercise-value-table{direction:ltr;table-layout:fixed;border-collapse:collapse;width:100%;max-width:360px;margin:18px 0 22px;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
+.extra-practice .exercise-value-table caption{text-align:right;font-size:14px;color:var(--muted);margin-bottom:8px}
+.extra-practice .exercise-value-table th,.extra-practice .exercise-value-table td{border:1px solid var(--line);padding:12px 8px;text-align:center;width:25%;font-size:18px}
+.extra-practice .exercise-value-table th{background:var(--accent-light);color:#234E70;font-weight:600}
+
+.exercise-field-feedback{display:block;flex-basis:100%;font-size:0.9rem;line-height:1.6;margin-top:4px}
+.exercise-field-feedback[hidden]{display:none}
+
+/* Shared typography and heading color throughout the course. */
+*,*::before,*::after{font-family:'Heebo',sans-serif!important}
+h1,h2,h3,h4,h5,h6,.header-title,.page-title,.chapter-title,.card-title,.section-title,.step-title,.clean-step-title,.quiz-question-title,.quad-title,.id-step-title{color:#234E70!important}
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="header-title">שיפוע (m)</h1>
+
+    <div class="tabs-nav">
+      <button class="tab active" data-tab="slope-intro">מהו שיפוע?</button>
+      <button class="tab" data-tab="slope-graph">שיפוע מגרף</button>
+      <button class="tab" data-tab="slope-fraction">שיפוע שהוא שבר</button>
+      <button class="tab" data-tab="slope-negative">שיפוע שלילי</button>
+      <button class="tab" data-tab="slope-table">שיפוע מטבלה</button>
+      <button class="tab" data-tab="slope-practice">תרגול</button>
+    </div>
+
+    <!-- TAB 0: INTRO -->
+    <div id="tab-slope-intro" class="tabPanel show">
+      <h2>מהו שיפוע?</h2>
+      <p class="instruction-text">
+        השיפוע (מסומן באות <strong>m</strong>) מתאר את <strong>קצב השינוי</strong> של הפונקציה.<br>
+        במילים פשוטות: הוא קובע גם את ה<strong>כיוון</strong> של הישר (עולה, יורד או קבוע) וגם את מידת ה<strong>תלילות</strong> שלו. 
+      </p>
+      
+      <div class="analogy-box">
+        <strong>דמיינו שאתם צועדים על הר </strong><br>
+        כדי לדעת אם אנחנו בעלייה או בירידה, אנחנו חייבים להסכים על כיוון ההליכה! 
+        במתמטיקה, אנחנו <strong>תמיד צועדים משמאל לימין ➡</strong> (בדיוק כמו כיוון הקריאה באנגלית).
+        <ul>
+          <li><strong>שיפוע חיובי (m > 0):</strong> אנחנו מטפסים למעלה! ככל שהמספר גדול יותר, העלייה תלולה וקשה יותר. </li>
+          <li><strong>שיפוע שלילי (m < 0):</strong> אנחנו גולשים למטה! ככל שהמספר קטן (ושלילי) יותר, הירידה חדה ומהירה יותר. </li>
+          <li><strong>שיפוע אפס (m = 0):</strong> אנחנו צועדים במישור. אין עליות ואין ירידות, פשוט הליכה ישרה ונוחה. </li>
+        </ul>
+      </div>
+
+      <p class="instruction-text" style="text-align: center;">
+        שחקו עם הסליידר למטה וראו איך המספר משפיע על ה"הר" שלנו:
+      </p>
+
+      <div style="text-align: center; background: var(--blueBg); padding: 20px; border-radius: 16px;">
+        <input type="range" id="introSlopeSlider" min="-5" max="5" step="0.5" value="1" style="width:80%">
+        <div style="font-size: 2em; font-weight: bold; color: var(--accent);" class="math-ltr">m = <span id="introSlopeValue">1</span></div>
+        
+        <div style="margin-top: 15px;">
+          <canvas id="introGraphCanvas" width="450" height="300" style="display: inline-block; max-width: 100%;"></canvas>
+          <div>
+            <div id="introStatusTag" class="status-tag status-positive">הפונקציה עולה (טיפוס)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: GRAPH -->
+    <div id="tab-slope-graph" class="tabPanel">
+      <h2>חישוב שיפוע מגרף</h2>
+      <div class="formula-box">
+        שיפוע = <span class="fraction"><span><span class="c-height">גובה מדרגה</span></span><span><span class="c-width">רוחב מדרגה</span></span></span>
+      </div>
+      <div class="slope-layout">
+        <div class="graph-side">
+          <canvas id="slopeGraphCanvas" width="400" height="300"></canvas>
+          <div id="slopeStage4Ans" style="display:none; margin-top:20px; text-align:center;">
+            <div class="math-ltr" style="font-size:1.6em; font-weight:bold;">
+              <span style="color:var(--accent);">m = </span>
+              <span class="fraction" style="vertical-align: middle; margin: 0 5px;">
+                  <span style="color:var(--good); border-bottom: 2px solid var(--ink); padding: 0 8px;">2</span>
+                  <span style="color:#d49a00; padding: 0 8px;">1</span>
+              </span>
+              <span style="color:var(--accent);"> = 2</span>
+            </div>
+          </div>
+        </div>
+        <div class="steps-side">
+          <div class="interactive-step" onclick="setSlopeStage(1)" id="step1">
+            <div class="step-title">1. סימון נקודה</div>
+            <div class="step-desc">נסמן נקודה על הישר</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeStage(2)" id="step2">
+            <div class="step-title">2. בונים מדרגה</div>
+            <div class="step-desc">נזוז ימינה ברוחב יחידה אחת ונעלה בגובה עד שנגיע לנקודה שלמה</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeStage(3)" id="step3">
+            <div class="step-title">3. חישוב אורכים</div>
+            <div class="step-desc">נחשב את אורכי הגובה והרוחב של המדרגה</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeStage(4)" id="step4">
+            <div class="step-title">4. חישוב השיפוע</div>
+            <div class="step-desc">נחשב שיפוע לפי נוסחה</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FRACTION -->
+    <div id="tab-slope-fraction" class="tabPanel">
+      <h2>מה קורה כשאנחנו "נתקעים" בין משבצות? </h2>
+      <p class="instruction-text">
+        לפעמים, כשאנחנו מנסים לבנות מדרגה ברוחב של יחידה אחת (1), אנחנו מגלים שהגובה "נופל" בדיוק באמצע משבצת, ולא על נקודה שלמה ונוחה לקריאה.<br>
+        במצב כזה לפעמים קשה לקרוא את הגובה במדויק מהשרטוט. מה עושים? פשוט <strong>ממשיכים ללכת ימינה!</strong>
+      </p>
+
+      <div class="formula-box">
+        שיפוע = <span class="fraction"><span><span class="c-height">גובה מדרגה</span></span><span><span class="c-width">רוחב מדרגה</span></span></span>
+      </div>
+
+      <div class="slope-layout">
+        <div class="graph-side">
+          <canvas id="slopeFractionCanvas" width="400" height="300"></canvas>
+          <div id="slopeFracStage4Ans" style="display:none; margin-top:20px; text-align:center;">
+            <div class="math-ltr" style="font-size:1.6em; font-weight:bold;">
+              <span style="color:var(--accent);">m = </span>
+              <span class="fraction" style="vertical-align: middle; margin: 0 5px;">
+                  <span style="color:var(--good); border-bottom: 2px solid var(--ink); padding: 0 8px;">2</span>
+                  <span style="color:#d49a00; padding: 0 8px;">3</span>
+              </span>
+            </div>
+          </div>
+          <div id="fracConclusion" style="display:none; margin-top:20px; background:var(--yellowBg); padding:15px; border-radius:8px; border: 2px solid var(--yellow); font-weight:bold; color:var(--ink);">
+            מסקנה: נבחר שתי נקודות שקל לקרוא את שיעוריהן. נחלק את השינוי ב־y בשינוי ב־x. השיטה מתאימה גם לשיפועים כמו 3/2 או ‎−2/3; אין חובה להסתפק במדרגה ברוחב יחידה אחת.
+          </div>
+        </div>
+        <div class="steps-side">
+          <div class="interactive-step" onclick="setSlopeFractionStage(1)" id="fracStep1">
+            <div class="step-title">1. סימון נקודה</div>
+            <div class="step-desc">נסמן נקודה על הישר</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeFractionStage(2)" id="fracStep2">
+            <div class="step-title">2. בונים מדרגה</div>
+            <div class="step-desc">נזוז ברוחב מספר משבצות עד שנצליח לעלות בגובה לנקודה שלמה על הישר</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeFractionStage(3)" id="fracStep3">
+            <div class="step-title">3. חישוב אורכים</div>
+            <div class="step-desc">נחשב את אורכי הגובה והרוחב של המדרגה</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeFractionStage(4)" id="fracStep4">
+            <div class="step-title">4. חישוב השיפוע</div>
+            <div class="step-desc">נחשב שיפוע לפי נוסחה</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2.5: NEGATIVE SLOPE -->
+    <div id="tab-slope-negative" class="tabPanel">
+      <h2>מה קורה כשהפונקציה יורדת? (שיפוע שלילי)</h2>
+      <p class="instruction-text">
+        עד עכשיו ראינו פונקציות עולות, שבהן המדרגה הולכת <strong>ימינה ולמעלה</strong>. <br>
+        אבל מה קורה כשה"הר" שלנו בירידה? הכלל נשאר זהה: תמיד הולכים ימינה (רוחב חיובי), אבל במקום לעלות, אנחנו <strong>יורדים</strong> למטה. ירידה שווה ל<strong>גובה שלילי</strong>!
+      </p>
+
+      <div class="formula-box">
+        שיפוע = <span class="fraction"><span><span class="c-height">גובה מדרגה</span></span><span><span class="c-width">רוחב מדרגה</span></span></span>
+      </div>
+
+      <div class="slope-layout">
+        <div class="graph-side">
+          <canvas id="slopeNegativeCanvas" width="400" height="300"></canvas>
+          <div id="slopeNegStage4Ans" style="display:none; margin-top:20px; text-align:center;">
+            <div class="math-ltr" style="font-size:1.6em; font-weight:bold;">
+              <span style="color:var(--accent);">m = </span>
+              <span class="fraction" style="vertical-align: middle; margin: 0 5px;">
+                  <span style="color:var(--good); border-bottom: 2px solid var(--ink); padding: 0 8px;">-2</span>
+                  <span style="color:#d49a00; padding: 0 8px;">1</span>
+              </span>
+              <span style="color:var(--accent);"> = -2</span>
+            </div>
+          </div>
+        </div>
+        <div class="steps-side">
+          <div class="interactive-step" onclick="setSlopeNegativeStage(1)" id="negStep1">
+            <div class="step-title">1. סימון נקודה</div>
+            <div class="step-desc">נסמן נקודה שלמה על הישר</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeNegativeStage(2)" id="negStep2">
+            <div class="step-title">2. בונים מדרגה</div>
+            <div class="step-desc">נזוז ימינה יחידה אחת, ונרד למטה עד לישר</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeNegativeStage(3)" id="negStep3">
+            <div class="step-title">3. חישוב אורכים</div>
+            <div class="step-desc">שימו לב: מכיוון שירדנו, הגובה הוא <strong>שלילי</strong>!</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeNegativeStage(4)" id="negStep4">
+            <div class="step-title">4. חישוב השיפוע</div>
+            <div class="step-desc">נחשב את השיפוע (מספר שלילי חלקי חיובי = שלילי)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TABLE (עם ההסבר החדש על ייצוגים!) -->
+    <div id="tab-slope-table" class="tabPanel">
+      <h2>חישוב שיפוע מטבלה</h2>
+      
+      <div style="background: var(--blueBg); border-right: 4px solid var(--accent2); padding: 15px 20px; border-radius: 8px; margin-bottom: 30px; color: var(--ink);">
+        <strong>רגע של תובנה:</strong> טבלה, גרף ומשוואה הם פשוט <strong>"תחפושות" שונות</strong> של אותה הפונקציה.<br>
+        לכן, ההיגיון נשאר זהה לחלוטין! במקום לספור משבצות בגרף, בטבלה אנחנו פשוט בודקים את <strong>הקפיצות במספרים</strong>: בכמה התקדמנו ב-x (הרוחב) ובכמה עלינו/ירדנו ב-y (הגובה).
+      </div>
+
+      <div class="formula-box">
+        שיפוע = <span class="fraction"><span><span class="c-height">קפיצה ב-y (גובה)</span></span><span><span class="c-width">קפיצה ב-x (רוחב)</span></span></span>
+      </div>
+
+      <div class="slope-layout">
+        <div class="graph-side">
+          <div class="table-container">
+            <table class="slope-tbl">
+              <tr><th>x</th><td>2</td><td>3</td><td>4</td></tr>
+              <tr><th>y</th><td>5</td><td>8</td><td>11</td></tr>
+            </table>
+            <!-- החצים למעלה (עבור x) -->
+            <div class="table-arrow table-arrow-x" style="left: 140px; top: -30px;">+1 ➔</div>
+            <div class="table-arrow table-arrow-x" style="left: 220px; top: -30px;">+1 ➔</div>
+            <!-- החצים למטה (עבור y) -->
+            <div class="table-arrow table-arrow-y" style="left: 140px; bottom: -30px;">+3 ➔</div>
+            <div class="table-arrow table-arrow-y" style="left: 220px; bottom: -30px;">+3 ➔</div>
+          </div>
+          
+          <div id="slopeTableStageAns" style="display:none; margin-top:20px; text-align:center;">
+            <div class="math-ltr" style="font-size:1.6em; font-weight:bold;">
+              <span style="color:var(--accent);">m = </span>
+              <span class="fraction" id="tblFracDisplay" style="vertical-align: middle; margin: 0 5px; opacity: 0; transition: opacity 0.3s;">
+                  <span style="color:var(--good); border-bottom: 2px solid var(--ink); padding: 0 8px;">3</span>
+                  <span style="color:#d49a00; padding: 0 8px;">1</span>
+              </span>
+              <span id="tblFinalAns" style="color:var(--accent); opacity: 0; transition: opacity 0.3s;"> = 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-side">
+          <div class="interactive-step" onclick="setSlopeTableStage(1)" id="tblStep1">
+            <div class="step-title">1. קפיצה ב-x</div>
+            <div class="step-desc">נבדוק בכמה x גדל בין עמודות סמוכות (הרוחב)</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeTableStage(2)" id="tblStep2">
+            <div class="step-title">2. קפיצה ב-y</div>
+            <div class="step-desc">נבדוק בכמה y השתנה באותו הזמן (הגובה)</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeTableStage(3)" id="tblStep3">
+            <div class="step-title">3. הצבה</div>
+            <div class="step-desc">נציב את הקפיצות שמצאנו במונה ובמכנה</div>
+          </div>
+          <div class="interactive-step" onclick="setSlopeTableStage(4)" id="tblStep4">
+            <div class="step-title">4. תוצאה</div>
+            <div class="step-desc">נחשב את המנה כדי למצוא את השיפוע</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PRACTICE -->
+    <div id="tab-slope-practice" class="tabPanel">
+      <h2>תרגול מסכם</h2>
+      <p class="instruction-text" style="text-align: center;">
+        בואו נבדוק מה למדנו! לפניכם 10 שאלות (5 גרפים ו-5 טבלאות).<br>חשבו את השיפוע בכל שאלה.
+      </p>
+
+      <div class="progress-bar-container">
+        <div id="quizProgress" class="progress-bar"></div>
+      </div>
+
+      <div id="quizFinished" style="display:none; text-align: center; padding: 40px;">
+        <h2 style="color: var(--good); font-size: 2em;">כל הכבוד! </h2>
+        <p style="font-size: 1.2em;">סיימתם את כל התרגילים בהצלחה והוכחתם שאתם שולטים בחישוב שיפוע מכל ייצוג!</p>
+        <button class="btn" onclick="initPractice()" style="margin-top:20px; font-size: 1.2em;">התחל מחדש</button>
+      </div>
+
+      <div id="quizContent" class="quiz-container">
+        <div id="quizQTitle" class="quiz-question-title">שאלה 1 מתוך 10</div>
+        
+        <!-- אזור הצגת הגרף או הטבלה -->
+        <div id="quizVisualArea" style="min-height: 320px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; width: 100%;">
+          <!-- כאן יכנס הקנבס או הטבלה -->
+        </div>
+
+        <div id="quizHintArea" class="hint-box">
+          <!-- כאן יופיע טקסט הרמז -->
+        </div>
+
+        <div class="practice-input-area">
+          <div dir="ltr" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span class="math-ltr" style="font-size: 1.5em; font-weight: bold; color: var(--accent);">m = </span>
+            <input type="text" id="practiceQInput" class="practice-input" placeholder="למשל: 2 או 1/2">
+          </div>
+          <button class="btn" onclick="checkPracticeAnswer()">בדוק תשובה</button>
+          <button class="hint-btn" onclick="showPracticeHint()">צריך רמז?</button>
+        </div>
+        
+        <div id="practiceFb" class="feedback"></div>
+        
+        <div id="nextQBtnWrapper" style="display: none; margin-top: 20px;">
+          <button class="btn" style="background: var(--good); font-size: 1.2em; padding: 10px 30px;" onclick="nextPracticeQuestion()">לשאלה הבאה ⬅</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    function selectTab(id) {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".tabPanel").forEach(p => p.classList.remove("show"));
+      $("tab-" + id).classList.add("show");
+      if (id === "slope-intro") drawIntroGraph();
+      if (id === "slope-graph") drawSlopeGraphInteractive();
+      if (id === "slope-fraction") drawSlopeFractionInteractive();
+      if (id === "slope-negative") drawSlopeNegativeInteractive();
+      if (id === "slope-practice" && practiceQuestions.length > 0 && currentQIndex === 0 && !quizStarted) initPractice();
+    }
+
+    function drawGrid(ctx, w, h, step) {
+      ctx.clearRect(0,0,w,h);
+      ctx.strokeStyle = "#efe9e4";
+      ctx.lineWidth = 1;
+      
+      const cx = w / 2;
+      const cy = h / 2;
+
+      // Draw vertical lines
+      for (let x = cx; x <= w; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let x = cx; x >= 0; x -= step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+
+      // Draw horizontal lines
+      for (let y = cy; y <= h; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      for (let y = cy; y >= 0; y -= step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Draw main axes
+      ctx.strokeStyle = "#7f746d"; 
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+    }
+
+    // INTRO LOGIC
+    function drawIntroGraph() {
+      const c = $("introGraphCanvas"); const ctx = c.getContext("2d");
+      const m = parseFloat($("introSlopeSlider").value);
+      $("introSlopeValue").textContent = m;
+      drawGrid(ctx, c.width, c.height, 30);
+      
+      // Update status tag
+      const statusTag = $("introStatusTag");
+      if (m > 0) {
+        let msg = "הפונקציה עולה  ";
+        msg += (m > 2) ? "(טיפוס תלול מאוד!)" : "(טיפוס מתון)";
+        statusTag.textContent = msg;
+        statusTag.className = "status-tag status-positive";
+      } else if (m < 0) {
+        let msg = "הפונקציה יורדת  ";
+        msg += (m < -2) ? "(ירידה תלולה ומהירה!)" : "(ירידה מתונה)";
+        statusTag.textContent = msg;
+        statusTag.className = "status-tag status-negative";
+      } else {
+        statusTag.textContent = "פונקציה קבועה  (הליכה במישור)";
+        statusTag.className = "status-tag status-zero";
+      }
+
+      ctx.strokeStyle = "#326FA8"; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, c.height/2 + (c.width/2)*m);
+      ctx.lineTo(c.width, c.height/2 - (c.width/2)*m);
+      ctx.stroke();
+    }
+
+    // GRAPH LOGIC
+    let slopeStage = 0;
+    function setSlopeStage(s) {
+      slopeStage = s;
+      for(let i=1; i<=4; i++) {
+        $("step"+i).classList.toggle("active", i===s);
+        $("step"+i).classList.toggle("completed", i<=s);
+      }
+      drawSlopeGraphInteractive();
+    }
+    function drawSlopeGraphInteractive() {
+      const c = $("slopeGraphCanvas"); const ctx = c.getContext("2d");
+      const step = 35; const cx = c.width/2; const cy = c.height/2;
+      drawGrid(ctx, c.width, c.height, step);
+      
+      ctx.strokeStyle = "#326FA8"; ctx.lineWidth = 3;
+      ctx.beginPath(); 
+      // מעביר את הישר בנקודה (0,1) שהיא בגובה של צעד אחד מעל אמצע הקנבס
+      ctx.moveTo(cx - 5*step, cy + 9*step); 
+      ctx.lineTo(cx + 5*step, cy - 11*step); 
+      ctx.stroke();
+      
+      if(slopeStage >= 1) { 
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        // נקודה ראשונה ב-(0,1)
+        ctx.arc(cx, cy - step, 5, 0, 7); 
+        ctx.fill(); 
+      }
+      if(slopeStage >= 2) {
+        ctx.strokeStyle="#d49a00"; ctx.setLineDash([5,3]); 
+        ctx.beginPath(); ctx.moveTo(cx, cy - step); ctx.lineTo(cx + step, cy - step); ctx.stroke();
+        ctx.strokeStyle="#1f7a4f"; 
+        ctx.beginPath(); ctx.moveTo(cx + step, cy - step); ctx.lineTo(cx + step, cy - 3*step); ctx.stroke();
+        ctx.setLineDash([]);
+        
+        // מסמן גם את הנקודה השלמה שהגענו אליה בסוף המדרגה
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        ctx.arc(cx + step, cy - 3*step, 5, 0, 7); 
+        ctx.fill();
+      }
+      if(slopeStage >= 3) {
+        ctx.font = "bold 18px 'Heebo', sans-serif";
+        ctx.direction = "ltr"; // מונע הפיכה של המינוסים
+        
+        ctx.textAlign = "center";
+        ctx.fillStyle="#d49a00"; 
+        ctx.fillText("1", cx + 0.5*step, cy - step + 22);
+        
+        ctx.textAlign = "left";
+        ctx.fillStyle="#1f7a4f"; 
+        ctx.fillText("2", cx + step + 14, cy - 2*step + 6);
+      }
+      $("slopeStage4Ans").style.display = slopeStage===4 ? "block" : "none";
+    }
+
+    // FRACTION LOGIC
+    let slopeFracStage = 0;
+    function setSlopeFractionStage(s) {
+      slopeFracStage = s;
+      for(let i=1; i<=4; i++) {
+        $("fracStep"+i).classList.toggle("active", i===s);
+        $("fracStep"+i).classList.toggle("completed", i<=s);
+      }
+      drawSlopeFractionInteractive();
+    }
+    function drawSlopeFractionInteractive() {
+      const c = $("slopeFractionCanvas"); const ctx = c.getContext("2d");
+      const step = 35; const cx = c.width/2; const cy = c.height/2;
+      drawGrid(ctx, c.width, c.height, step);
+      
+      ctx.strokeStyle="#326FA8"; ctx.lineWidth=3;
+      ctx.beginPath(); 
+      // ישר עם שיפוע 2/3
+      ctx.moveTo(cx - 5*step, cy + 3*step); 
+      ctx.lineTo(cx + 4*step, cy - 3*step); 
+      ctx.stroke();
+      
+      if(slopeFracStage >= 1) { 
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        // מתחילים מנקודה שלמה בצד שמאל
+        ctx.arc(cx - 2*step, cy + step, 5, 0, 7); 
+        ctx.fill(); 
+      }
+      if(slopeFracStage >= 2) {
+        ctx.strokeStyle="#d49a00"; ctx.setLineDash([5,3]); 
+        ctx.beginPath(); ctx.moveTo(cx - 2*step, cy + step); ctx.lineTo(cx + step, cy + step); ctx.stroke();
+        ctx.strokeStyle="#1f7a4f"; 
+        ctx.beginPath(); ctx.moveTo(cx + step, cy + step); ctx.lineTo(cx + step, cy - step); ctx.stroke();
+        ctx.setLineDash([]);
+        
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        // נקודת הסיום של המדרגה
+        ctx.arc(cx + step, cy - step, 5, 0, 7); 
+        ctx.fill();
+      }
+      if(slopeFracStage >= 3) {
+        ctx.font = "bold 18px 'Heebo', sans-serif";
+        ctx.direction = "ltr";
+        
+        ctx.textAlign = "center";
+        ctx.fillStyle="#d49a00"; 
+        ctx.fillText("3", cx - 0.5*step, cy + step + 22);
+        
+        ctx.textAlign = "left";
+        ctx.fillStyle="#1f7a4f"; 
+        ctx.fillText("2", cx + step + 14, cy + 6);
+      }
+      
+      $("slopeFracStage4Ans").style.display = slopeFracStage===4 ? "block" : "none";
+      $("fracConclusion").style.display = slopeFracStage===4 ? "block" : "none";
+    }
+
+    // NEGATIVE SLOPE LOGIC
+    let slopeNegStage = 0;
+    function setSlopeNegativeStage(s) {
+      slopeNegStage = s;
+      for(let i=1; i<=4; i++) {
+        $("negStep"+i).classList.toggle("active", i===s);
+        $("negStep"+i).classList.toggle("completed", i<=s);
+      }
+      drawSlopeNegativeInteractive();
+    }
+    function drawSlopeNegativeInteractive() {
+      const c = $("slopeNegativeCanvas"); const ctx = c.getContext("2d");
+      const step = 35; const cx = c.width/2; const cy = c.height/2;
+      drawGrid(ctx, c.width, c.height, step);
+      
+      ctx.strokeStyle="#326FA8"; ctx.lineWidth=3;
+      ctx.beginPath(); 
+      // ישר יורד עם שיפוע -2
+      ctx.moveTo(cx - 4*step, cy - 7*step); 
+      ctx.lineTo(cx + 4*step, cy + 9*step); 
+      ctx.stroke();
+      
+      if(slopeNegStage >= 1) { 
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        // נקודה ראשונה (למעלה שמאלה)
+        ctx.arc(cx - step, cy - step, 5, 0, 7); 
+        ctx.fill(); 
+      }
+      if(slopeNegStage >= 2) {
+        ctx.strokeStyle="#d49a00"; ctx.setLineDash([5,3]); 
+        ctx.beginPath(); ctx.moveTo(cx - step, cy - step); ctx.lineTo(cx, cy - step); ctx.stroke();
+        ctx.strokeStyle="#1f7a4f"; 
+        ctx.beginPath(); ctx.moveTo(cx, cy - step); ctx.lineTo(cx, cy + step); ctx.stroke();
+        ctx.setLineDash([]);
+        
+        ctx.fillStyle="#000"; 
+        ctx.beginPath(); 
+        // נקודת סיום (למטה ימינה)
+        ctx.arc(cx, cy + step, 5, 0, 7); 
+        ctx.fill();
+      }
+      if(slopeNegStage >= 3) {
+        ctx.font = "bold 18px 'Heebo', sans-serif";
+        ctx.direction = "ltr";
+        
+        ctx.textAlign = "center";
+        ctx.fillStyle="#d49a00"; 
+        ctx.fillText("1", cx - 0.5*step, cy - step - 10);
+        
+        ctx.textAlign = "left";
+        ctx.fillStyle="#1f7a4f"; 
+        // המינוס 2 מיושר לשמאל (כדי שלא ייגע בקו) ומוזז ימינה ב-14 פיקסלים מהקו
+        ctx.fillText("-2", cx + 14, cy + 6);
+      }
+      
+      $("slopeNegStage4Ans").style.display = slopeNegStage===4 ? "block" : "none";
+    }
+
+    // TABLE LOGIC
+    function setSlopeTableStage(s) {
+      for(let i=1; i<=4; i++) {
+        $("tblStep"+i).classList.toggle("active", i===s);
+        $("tblStep"+i).classList.toggle("completed", i<=s);
+      }
+      document.querySelectorAll(".table-arrow-x").forEach(el => el.style.opacity = s>=1 ? "1" : "0");
+      document.querySelectorAll(".table-arrow-y").forEach(el => el.style.opacity = s>=2 ? "1" : "0");
+      
+      const ansBox = $("slopeTableStageAns");
+      const frac = $("tblFracDisplay");
+      const finalAns = $("tblFinalAns");
+      
+      ansBox.style.display = s>=3 ? "block" : "none";
+      if(s>=3) { frac.style.opacity = "1"; } else { frac.style.opacity = "0"; }
+      if(s===4) { finalAns.style.opacity = "1"; } else { finalAns.style.opacity = "0"; }
+    }
+
+    // PRACTICE LOGIC
+    const practiceQuestions = [
+      { type: 'graph', m: 3, b: -2, pt1: [0,-2], pt2: [1,1], ans: "3" },
+      { type: 'graph', m: -2, b: 4, pt1: [0,4], pt2: [2,0], ans: "-2" },
+      { type: 'graph', m: 1/3, b: -1, pt1: [0,-1], pt2: [3,0], ans: "1/3" },
+      { type: 'graph', m: -0.5, b: 2, pt1: [0,2], pt2: [2,1], ans: "-1/2" },
+      { type: 'graph', m: 0, b: 3, pt1: [0,3], pt2: [2,3], ans: "0" },
+      
+      { type: 'table', x: [1,2,3,4], y: [5,7,9,11], dx: 1, dy: 2, ans: "2" },
+      { type: 'table', x: [0,2,4,6], y: [10,4,-2,-8], dx: 2, dy: -6, ans: "-3" },
+      { type: 'table', x: [3,6,9,12], y: [2,3,4,5], dx: 3, dy: 1, ans: "1/3" },
+      { type: 'table', x: [-2,0,2,4], y: [5,4,3,2], dx: 2, dy: -1, ans: "-1/2" },
+      { type: 'table', x: [10,20,30,40], y: [5,5,5,5], dx: 10, dy: 0, ans: "0" }
+    ];
+
+    let currentQIndex = 0;
+    let quizStarted = false;
+    let currentHintShown = false;
+
+    function initPractice() {
+      quizStarted = true;
+      currentQIndex = 0;
+      $("quizFinished").style.display = "none";
+      $("quizContent").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      currentHintShown = false;
+      const q = practiceQuestions[currentQIndex];
+      $("quizQTitle").textContent = "שאלה " + (currentQIndex + 1) + " מתוך " + practiceQuestions.length;
+      $("quizProgress").style.width = ((currentQIndex) / practiceQuestions.length * 100) + "%";
+      
+      $("practiceQInput").value = "";
+      $("practiceQInput").disabled = false;
+      $("practiceFb").className = "feedback";
+      $("practiceFb").style.display = "none";
+      $("nextQBtnWrapper").style.display = "none";
+      $("quizHintArea").style.display = "none";
+
+      const visualArea = $("quizVisualArea");
+      visualArea.innerHTML = "";
+
+      if(q.type === 'graph') {
+        const c = document.createElement("canvas");
+        c.width = 400; c.height = 300;
+        visualArea.appendChild(c);
+        drawPracticeGraph(c, q, false);
+      } else {
+        // בניית טבלה אופקית בדומה ללשונית ההסבר
+        const tContainer = document.createElement("div");
+        tContainer.className = "table-container";
+        tContainer.style.margin = "40px auto 20px auto";
+        
+        let html = '<table class="slope-tbl"><tr><th>x</th>';
+        q.x.forEach(val => html += `<td>${val}</td>`);
+        html += '</tr><tr><th>y</th>';
+        q.y.forEach(val => html += `<td>${val}</td>`);
+        html += '</tr></table>';
+
+        // הוספת חצים שקופים שיופיעו ברמז (מעודכן למיקום המדויק ל-5 עמודות)
+        html += `<div id="practHintX" class="table-arrow table-arrow-x" style="left: 110px; top: -30px; opacity: 0;">+${q.dx} ➔</div>`;
+        html += `<div id="practHintY" class="table-arrow table-arrow-y" style="left: 110px; bottom: -30px; opacity: 0;">${q.dy > 0 ? '+'+q.dy : q.dy} ➔</div>`;
+
+        tContainer.innerHTML = html;
+        visualArea.appendChild(tContainer);
+      }
+    }
+
+    function drawPracticeGraph(c, q, showHint) {
+      const ctx = c.getContext("2d");
+      const step = 35; const cx = c.width/2; const cy = c.height/2;
+      drawGrid(ctx, c.width, c.height, step);
+      
+      ctx.strokeStyle = "#326FA8"; ctx.lineWidth = 3;
+      ctx.beginPath(); 
+      // y = mx + b -> map to canvas
+      ctx.moveTo(0, cy - (q.m * (-cx/step) + q.b) * step);
+      ctx.lineTo(c.width, cy - (q.m * (cx/step) + q.b) * step);
+      ctx.stroke();
+
+      // סימון הנקודות הבולטות
+      ctx.fillStyle = "#000";
+      ctx.beginPath(); ctx.arc(cx + q.pt1[0]*step, cy - q.pt1[1]*step, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + q.pt2[0]*step, cy - q.pt2[1]*step, 5, 0, 7); ctx.fill();
+
+      if(showHint && q.pt1[0] !== q.pt2[0]) {
+        // ציור המדרגה
+        ctx.strokeStyle = "#d49a00"; ctx.setLineDash([5,3]); ctx.lineWidth = 2;
+        ctx.beginPath(); 
+        ctx.moveTo(cx + q.pt1[0]*step, cy - q.pt1[1]*step); 
+        ctx.lineTo(cx + q.pt2[0]*step, cy - q.pt1[1]*step); 
+        ctx.stroke();
+        
+        ctx.strokeStyle = "#1f7a4f"; 
+        ctx.beginPath(); 
+        ctx.moveTo(cx + q.pt2[0]*step, cy - q.pt1[1]*step); 
+        ctx.lineTo(cx + q.pt2[0]*step, cy - q.pt2[1]*step); 
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    function showPracticeHint() {
+      if(currentHintShown) return;
+      currentHintShown = true;
+      const q = practiceQuestions[currentQIndex];
+      const hintBox = $("quizHintArea");
+      
+      if(q.type === 'graph') {
+        const c = $("quizVisualArea").querySelector("canvas");
+        drawPracticeGraph(c, q, true);
+        hintBox.innerHTML = "💡 <strong>רמז:</strong> בנינו עבורכם מדרגה בין שתי הנקודות על הגרף. <br>חישבו: כמה משבצות עלינו/ירדנו (הגובה הירוק), וכמה משבצות זזנו ימינה (הרוחב הצהוב)?";
+      } else {
+        $("practHintX").style.opacity = "1";
+        $("practHintY").style.opacity = "1";
+        hintBox.innerHTML = "💡 <strong>רמז:</strong> סימנו עבורכם את הקפיצה בין העמודה הראשונה לשנייה בטבלה. <br>זכרו: השיפוע שווה ל<strong>קפיצה ב-y</strong> חלקי ה<strong>קפיצה ב-x</strong>.";
+      }
+      hintBox.style.display = "block";
+    }
+
+    function checkPracticeAnswer() {
+      const input = $("practiceQInput").value.trim();
+      if(!input) return;
+      
+      const q = practiceQuestions[currentQIndex];
+      const fb = $("practiceFb");
+      
+      const userVal = CourseMath.number(input);
+      const correctVal = CourseMath.number(q.ans);
+      const isCorrect = Number.isFinite(userVal) && CourseMath.near(userVal, correctVal);
+
+      if(isCorrect) { 
+        fb.innerHTML = "מצוין! תשובה נכונה. "; 
+        fb.className = "feedback good"; 
+        $("practiceQInput").disabled = true;
+        $("nextQBtnWrapper").style.display = "block";
+      } else { 
+        fb.innerHTML = "לא מדויק... נסו שוב או היעזרו ברמז! "; 
+        fb.className = "feedback bad"; 
+      }
+    }
+
+    function nextPracticeQuestion() {
+      currentQIndex++;
+      if(currentQIndex >= practiceQuestions.length) {
+        $("quizContent").style.display = "none";
+        $("quizFinished").style.display = "block";
+        $("quizProgress").style.width = "100%";
+      } else {
+        renderQuestion();
+      }
+    }
+
+    window.onload = () => {
+      document.querySelectorAll(".tab").forEach(b => b.onclick = () => selectTab(b.dataset.tab));
+      $("introSlopeSlider").oninput = drawIntroGraph;
+      drawIntroGraph();
+    }
+  </script>
+<script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id),M=CourseMath;
+const chapter=Number(window.LFC_CHAPTER);
+function feedback(el,text,good){el.textContent=text;el.style.display='block';el.className='feedback '+(good?'good':'bad');el.setAttribute('role','status')}
+if(chapter===10){
+ function checkIntersection(q,a,b,x,y){const errors=[];const get=id=>$(`q${q}-${id}`).value;const mark=(id,ok)=>{$(`q${q}-${id}`).setAttribute('aria-invalid',String(!ok));return ok};
+ let l=get('eq1'),r=get('eq2');let start=(M.expr(l,a)&&M.expr(r,b))||(M.expr(l,b)&&M.expr(r,a));mark('eq1',start);mark('eq2',start);if(!start)errors.push('שלב 1: השוו בין שני הביטויים הנתונים עבור y.');
+ let sorted=false;try{let L=M.parse(get('step2-left')),R=M.parse(get('step2-right'));sorted=M.equivalent(get('step2-left')+'='+get('step2-right'),`x=${x}`)&&L[2]===0&&R[2]===0&&((L[0]===0&&R[1]===0)||(R[0]===0&&L[1]===0));}catch{}
+ mark('step2-left',sorted);mark('step2-right',sorted);if(!sorted)errors.push('שלב 2: רכזו את האיברים עם x באגף אחד ואת המספרים באגף השני. שימו לב לסימנים.');
+ if(!mark('x',M.near(M.number(get('x')),x)))errors.push('שלב 3: פתרו את המשוואה למציאת x.');
+ if(!mark('y',M.near(M.number(get('y')),y)))errors.push('שלב 4: הציבו את x באחת הפונקציות כדי למצוא את y.');
+ const px=mark('pt-x',M.near(M.number(get('pt-x')),x)),py=mark('pt-y',M.near(M.number(get('pt-y')),y));if(!px||!py)errors.push('שלב 5: כתבו את הנקודה בסדר (x, y).');
+ pracState[`q${q}`]=!errors.length;feedback($(`fb-q${q}`),errors.length?errors.join('\n'):'כל השלבים נכונים. בדיקה נוספת: הנקודה מקיימת את שתי משוואות הישרים.',!errors.length);checkAllPracDone();
+ }
+ window.checkQ1=()=>checkIntersection(1,'3x-2','x+4',3,7);window.checkQ2=()=>checkIntersection(2,'-2x+10','2x-2',3,4);
+}
+if(chapter===3){
+ // Preserve time to read, retry errors, and explicitly move on after success.
+ window.checkAns=idx=>{const opts=$('quizBox').querySelectorAll('.practice-option'),q=quizData[currentQ];const fb=$('quizFeedback')||$('quiz-feedback')||$('quizBox').querySelector('.feedback-msg');const correct=q.ans.includes(idx);if(!fb)return;opts[idx]?.classList.add(correct?'correct':'wrong');
+ const hints=['בפונקציה y=mx, המקדם של x הוא השיפוע. סימן השיפוע קובע את המגמה.','הציבו את x של כל נקודה במשוואה. בדקו אם שתי הנקודות המוצעות מקיימות אותה.','השוו את ערכי השיפוע: כאן שניהם חיוביים, ובאותו קנה מידה שיפוע גדול יותר יוצר קו תלול יותר.','כאשר כתוב ‎−x, המקדם הוא ‎−1.','פונקציה קווית יורדת כאשר השיפוע שלילי.'];
+ fb.textContent=correct?'נכון. אפשר להתקדם כשאתם מוכנים.':hints[currentQ];fb.className='feedback-msg '+(correct?'show-good':'show-bad');
+ if(correct){opts.forEach(b=>b.disabled=true);if(!$('quiz-next-explicit')){const b=document.createElement('button');b.id='quiz-next-explicit';b.className='btn';b.textContent=currentQ===quizData.length-1?'סיום התרגול':'לשאלה הבאה';b.onclick=()=>{currentQ++;renderQuiz()};fb.after(b)}}};
+}
+
+if(chapter===7){
+ const original=window.checkStepTwoPoints;
+ window.checkStepTwoPoints=(q,...rest)=>{
+  const expected=q===5?[[3,10],[1,4]]:[[2,3],[-2,-5]];
+  const a=[M.number($(`q${q}-x2`).value),M.number($(`q${q}-y2`).value)],b=[M.number($(`q${q}-x1`).value),M.number($(`q${q}-y1`).value)];
+  const eq=(u,v)=>u.every((val,i)=>M.near(val,v[i]));
+  if(!((eq(a,expected[0])&&eq(b,expected[1]))||(eq(a,expected[1])&&eq(b,expected[0])))){feedback($(`q${q}-feed`),'שלב א׳: הציבו את שיעורי שתי הנקודות במונה ובמכנה. אפשר להפוך את סדר הנקודות, אך יש לשמור על אותו סדר בשני ההפרשים.',false);return}
+  original(q,...rest);
+ };
+}
+// Finish controls navigate the existing course shell; no synthetic completion records.
+if(chapter===5){const b=document.querySelector('#finish-section button');if(b)b.onclick=()=>{if(window.parent!==window)window.parent.location.hash='chapter-6';else location.href='index.html#chapter-6'}}
+if(chapter===12){const b=document.querySelector('#finish-section button');if(b)b.onclick=()=>{b.textContent='סיימתם את התרגול. אפשר לחזור לכל פרק בתפריט.';b.disabled=true}}
+
+// Accessible, wide native sliders with discrete alternatives; no custom drag interception.
+document.querySelectorAll('input[type=range]').forEach(slider=>{const row=document.createElement('div');row.className='range-controls';const minus=document.createElement('button'),plus=document.createElement('button');minus.type=plus.type='button';minus.textContent='−';plus.textContent='+';minus.setAttribute('aria-label','הקטנת הערך');plus.setAttribute('aria-label','הגדלת הערך');const out=document.createElement('output');out.htmlFor=slider.id;out.setAttribute('aria-live','polite');slider.before(row);row.append(minus,slider,plus,out);const sync=()=>{out.textContent=slider.value;minus.disabled=Number(slider.value)<=Number(slider.min);plus.disabled=Number(slider.value)>=Number(slider.max)};minus.onclick=()=>{slider.stepDown();slider.dispatchEvent(new Event('input',{bubbles:true}));sync()};plus.onclick=()=>{slider.stepUp();slider.dispatchEvent(new Event('input',{bubbles:true}));sync()};slider.addEventListener('input',sync);slider.addEventListener('change',()=>slider.dispatchEvent(new Event('input',{bubbles:true})));sync()});
+// Keep table geometry readable, with scrolling confined to the table.
+document.querySelectorAll('table').forEach(t=>{if(t.closest('.table-scroll'))return;const wrap=document.createElement('div');wrap.className='table-scroll';wrap.tabIndex=0;wrap.setAttribute('aria-label','טבלת ערכים — אפשר לגלול לצדדים');t.before(wrap);wrap.append(t)});
+// Stage picker on phones; desktop keeps the original stage order and behavior.
+const nav=document.querySelector('.tabs-wrapper,.tabs-nav,.tabs');if(nav){const tabs=[...nav.querySelectorAll('button')];if(tabs.length){const mobile=document.createElement('div');mobile.className='mobile-stages';const prev=document.createElement('button'),next=document.createElement('button'),select=document.createElement('select');prev.textContent='הקודם';next.textContent='הבא';select.setAttribute('aria-label','שלבי הפרק');tabs.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=b.textContent.trim();select.append(o)});mobile.append(prev,select,next);nav.before(mobile);const sync=()=>{const i=Math.max(0,tabs.findIndex(b=>b.classList.contains('active')));select.value=i;prev.disabled=i===0;next.disabled=i===tabs.length-1;tabs.forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'))};select.onchange=()=>{tabs[Number(select.value)].click();sync()};prev.onclick=()=>{tabs[Math.max(0,Number(select.value)-1)].click();sync()};next.onclick=()=>{tabs[Math.min(tabs.length-1,Number(select.value)+1)].click();sync()};tabs.forEach(b=>b.addEventListener('click',()=>queueMicrotask(sync)));new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});sync()}}
+})();
+</script>
+<script>'use strict';
+(()=>{
+const n=Number(window.LFC_CHAPTER);
+const bank={
+3:{target:'tab-practice',items:[
+ {paragraphs:[
+   ['נתונה פונקציה קווית מהצורה ',{math:'y = mx'},'.'],
+   ['גרף הפונקציה עובר בנקודה ',{math:'A(2, −6)'},'.'],
+   ['כלומר, כאשר ',{math:'x = 2'},', מתקבל ',{math:'y = −6'},'.']
+  ],fields:[['מצאו את משוואת הפונקציה.','y=-3x','eq']],hint:'הציבו את שיעורי הנקודה בתבנית הנתונה ופתרו את המשוואה למציאת השיפוע m. לאחר מכן כתבו את משוואת הפונקציה.',steps:['y = mx','−6 = m · 2','m = −3','y = −3x']},
+ {paragraphs:[['לפניכם טבלת ערכים של פונקציה קווית מהצורה ',{math:'y = mx'},'.']],table:{caption:'טבלת ערכים של הפונקציה',rows:[['x','2','4','6'],['y','3','6','9']]},fields:[['א. מצאו את משוואת הפונקציה.','y=1.5x','eq'],[['ב. חשבו את ערך הפונקציה כאשר ',{math:'x = −2'},'.'],-3,'num']],hint:'כדי למצוא את השיפוע, חלקו את השינוי בערכי y בשינוי בערכי x בין שתי עמודות. לאחר שמצאתם את המשוואה, הציבו בה את ערך x הנתון בסעיף ב׳.',steps:['m = (6−3)/(4−2) = 3/2','y = (3/2)x','y = (3/2)·(−2) = −3']}
+]},
+7:{target:'tab4',items:[
+ {paragraphs:[['מצאו את משוואת הישר ששיפועו ',{math:'−2'},' ועובר בנקודה ',{math:'A(3, 1)'},'.'],['בדקו במחברת שהצבת שיעורי הנקודה במשוואה שקיבלתם נותנת שוויון נכון.']],fields:[['המשוואה','y=-2x+7','eq']],hint:'כתבו y=mx+b והציבו m=−2, x=3, y=1. פתרו למציאת b.',steps:['1 = −2·3 + b','1 = −6 + b','b = 7','y = −2x + 7','−2·3 + 7 = 1']},
+ {paragraphs:[['מצאו את משוואת הישר העובר בנקודות ',{math:'A(−2, 5)'},' ו־',{math:'B(4, 2)'},'.'],['האם הנקודה ',{math:'C(2, 3)'},' נמצאת על הישר? הציבו את שיעוריה במשוואה, נמקו במחברת וכתבו כאן כן או לא.']],fields:[['המשוואה','y=-0.5x+4','eq'],['האם הנקודה על הישר?','כן','text']],hint:'חשבו את השיפוע כהפרש ערכי y חלקי הפרש ערכי x, ואז מצאו את b בעזרת אחת הנקודות.',steps:['m = (2−5)/(4−(−2)) = −3/6 = −1/2','5 = (−1/2)·(−2) + b','b = 4','y = (−1/2)x + 4','(−1/2)·2 + 4 = 3']}
+]},
+11:{target:'tab-practice',items:[
+ {paragraphs:[['הישר ',{math:'y = 2x − 6'},' חותך את ציר ',{math:'x'},' בנקודה ',{math:'A'},' ואת ציר ',{math:'y'},' בנקודה ',{math:'B'},'. הנקודה ',{math:'O(0, 0)'},' היא ראשית הצירים.'],['שרטטו במחברת תרשים עזר. מצאו את אורכי הקטעים ',{math:'OA'},' ו־',{math:'OB'},' ואת שטח המשולש ',{math:'AOB'},'. הזינו אורכים ביחידות אורך ושטח ביחידות שטח, ללא כתיבת היחידות בשדות.']],fields:[['אורך OA',3,'num'],['אורך OB',6,'num'],['שטח המשולש',9,'num']],hint:'חיתוך עם ציר x מתקבל כאשר y=0. חיתוך עם ציר y מתקבל כאשר x=0. אורך הוא מרחק ולכן הוא חיובי.',steps:['A = (3,0), B = (0,−6)','OA = 3, OB = |−6| = 6','S = 3·6/2 = 9']},
+ {paragraphs:[['נתון משולש שקודקודיו ',{math:'A(0, −2)'},', ',{math:'B(0, 4)'},', ',{math:'C(−3, 1)'},'.'],['שרטטו במחברת תרשים עזר. בחרו ב־',{math:'AB'},' כבסיס וחשבו את אורכו, את אורך הגובה אליו ואת שטח המשולש. הזינו מספרים בלבד.']],fields:[['אורך הבסיס AB',6,'num'],['הגובה ל־AB',3,'num'],['השטח',9,'num']],hint:'AB נמצא על ציר y. אורכו הוא המרחק בין −2 ל־4. הגובה הוא המרחק האופקי של C מציר y.',steps:['AB = 4−(−2) = 6','h = |−3| = 3','S = 6·3/2 = 9']}
+]},
+12:{target:'panel-summary',items:[
+ {paragraphs:[['ישר עובר בנקודות ',{math:'A(0, 4)'},' ו־',{math:'B(2, 0)'},'.'],['מצאו את משוואתו, קבעו עבור אילו ערכי ',{math:'x'},' הפונקציה חיובית וחשבו את שטח המשולש שהישר יוצר עם הצירים.'],['כתבו את תחום החיוביות כאי־שוויון עם ',{math:'x'},'. בשדה השטח הזינו מספר בלבד.']],fields:[['המשוואה','y=-2x+4','eq'],['תחום החיוביות','x<2','domain'],['שטח המשולש',4,'num']],hint:'חברו בין הכלים שלמדתם: שיפוע, חיתוך עם הצירים, מיקום מעל ציר x ושטח משולש.',steps:['m = (0−4)/(2−0) = −2','y = −2x + 4','y > 0 ⇔ x < 2','S = 2·4/2 = 4']}
+]}};
+/* Challenge question per chapter: optional (not needed to finish the chapter), shown in the teacher's report as ★.
+   Aimed at students who want to go deeper. Answers are checked the same way as the practice above. */
+const challenges={
+1:{target:'tab-quiz',item:{paragraphs:[['נתונה הפונקציה ',{math:'y = 3x − 2'},'.']],fields:[[['א. עבור איזה קלט ',{math:'x'},' מתקבל הפלט ',{math:'y = 13'},'?'],5,'num'],[['ב. עבור איזה ',{math:'x'},' הפלט שווה לקלט (',{math:'y = x'},')?'],1,'num']],hint:'בסעיף א׳ הציבו 13 במקום y ופתרו. בסעיף ב׳ כתבו משוואה שבה y מוחלף ב-x.',steps:['13 = 3x − 2  ⇒  3x = 15  ⇒  x = 5','x = 3x − 2  ⇒  2 = 2x  ⇒  x = 1']}},
+2:{target:'tab-slope-practice',item:{paragraphs:[['הנקודות ',{math:'A(1, k)'},' ו־',{math:'B(4, 11)'},' נמצאות על ישר ששיפועו ',{math:'2'},'.']],fields:[[['מצאו את ',{math:'k'},'.'],5,'num']],hint:'כתבו את נוסחת השיפוע בעזרת שתי הנקודות, כשהיא שווה ל-2, ופתרו.',steps:['m = (11 − k) / (4 − 1) = 2','11 − k = 6','k = 5']}},
+3:{target:'tab-practice',item:{paragraphs:[['הישר ',{math:'y = mx'},' עובר בנקודה ',{math:'(−4, 10)'},'.']],fields:[[['א. מצאו את ',{math:'m'},'.'],-2.5,'num'],[['ב. מהו ערך ',{math:'y'},' כאשר ',{math:'x = 6'},'?'],-15,'num']],hint:'הציבו את הנקודה בתבנית y = mx ומצאו את m. אחר כך הציבו x = 6.',steps:['10 = m · (−4)  ⇒  m = −2.5','y = −2.5 · 6 = −15']}},
+4:{target:'panel-practice',item:{paragraphs:[['לישר ',{math:'y = mx + b'},' ידוע: בכל פעם ש־',{math:'x'},' גדל ב־3, ',{math:'y'},' קטן ב־6. הישר חותך את ציר y בנקודה ',{math:'(0, 5)'},'.']],fields:[['א. משוואת הישר','y=-2x+5','eq'],[['ב. עבור איזה ',{math:'x'},' מתקבל ',{math:'y = −9'},'?'],7,'num']],hint:'השיפוע הוא השינוי ב-y חלקי השינוי ב-x. נקודת החיתוך עם ציר y נותנת את b.',steps:['m = −6 / 3 = −2,  b = 5','y = −2x + 5','−9 = −2x + 5  ⇒  2x = 14  ⇒  x = 7']}},
+5:{target:'panel-graphs',item:{paragraphs:[['לפניכם טבלת ערכים של פונקציה קווית. שימו לב: ההפרשים בין ערכי ',{math:'x'},' אינם 1.']],table:{caption:'טבלת ערכים',rows:[['x','−1','2','5'],['y','7','1','−5']]},fields:[['א. משוואת הישר','y=-2x+5','eq'],[['ב. מהו ערך ',{math:'y'},' כאשר ',{math:'x = 10'},'?'],-15,'num']],hint:'חשבו את השיפוע בין שתי עמודות. אחר כך הציבו נקודה אחת כדי למצוא את b.',steps:['m = (1 − 7) / (2 − (−1)) = −6 / 3 = −2','7 = −2 · (−1) + b  ⇒  b = 5','y = −2x + 5','y = −2 · 10 + 5 = −15']}},
+6:{target:'tab4',item:{paragraphs:[['הנקודה ',{math:'P(a, 2a)'},' נמצאת על הישר ',{math:'y = 3x − 4'},'.']],fields:[[['א. מצאו את ',{math:'a'},'.'],4,'num'],[['ב. האם הנקודה ',{math:'(−2, −10)'},' נמצאת על הישר? כתבו כן או לא.'],'כן','text']],hint:'בסעיף א׳ הציבו x = a ו-y = 2a במשוואה. בסעיף ב׳ הציבו x = −2 ובדקו אם מתקבל −10.',steps:['2a = 3a − 4  ⇒  a = 4','3 · (−2) − 4 = −10  ⇒  כן']}},
+7:{target:'tab4',item:{paragraphs:[['ישר ששיפועו ',{math:'−3'},' עובר בנקודות ',{math:'A(2, 7)'},' ו־',{math:'B(k, 1)'},'.']],fields:[[['א. מצאו את ',{math:'k'},'.'],4,'num'],['ב. משוואת הישר','y=-3x+13','eq']],hint:'כתבו את נוסחת השיפוע בין A ל-B, כשהיא שווה ל-3-. את המשוואה מוצאים בעזרת השיפוע והנקודה A.',steps:['(1 − 7) / (k − 2) = −3  ⇒  k − 2 = 2  ⇒  k = 4','7 = −3 · 2 + b  ⇒  b = 13','y = −3x + 13']}},
+8:{target:'tab3',item:{paragraphs:[['נקודת האפס של הישר ',{math:'y = mx + 6'},' היא ',{math:'(−3, 0)'},'.']],fields:[[['א. מצאו את ',{math:'m'},'.'],2,'num'],[['ב. מהו שיעור ה־',{math:'x'},' של נקודת האפס של הישר ',{math:'y = 0.4x − 2'},'?'],5,'num']],hint:'בנקודת האפס y = 0. בסעיף א׳ הציבו את הנקודה ומצאו את m.',steps:['0 = m · (−3) + 6  ⇒  m = 2','0 = 0.4x − 2  ⇒  x = 5']}},
+9:{target:'tab-practice',item:{paragraphs:[['א. נתונה הפונקציה ',{math:'y = −0.5x + 3'},'. מצאו את תחום החיוביות שלה.'],['ב. לפונקציה ',{math:'y = mx + 8'},' תחום החיוביות הוא ',{math:'x < 4'},'. מצאו את ',{math:'m'},'.']],fields:[['א. תחום החיוביות (כתבו אי־שוויון עם x)','x<6','domain'],[['ב. ',{math:'m ='}],-2,'num']],hint:'בשני הסעיפים חשובה נקודת האפס. בסעיף ב׳: אם התחום הוא x < 4, מהי נקודת האפס? ומה זה אומר על המגמה?',steps:['0 = −0.5x + 3  ⇒  x = 6;  m < 0  ⇒  x < 6','נקודת האפס (4, 0):  0 = 4m + 8  ⇒  m = −2']}},
+10:{target:'tab-practice',item:{paragraphs:[['הישרים ',{math:'y = 2x + k'},' ו־',{math:'y = −x + 7'},' נחתכים בנקודה שבה ',{math:'x = 3'},'.']],fields:[['א. שיעור ה־y של נקודת החיתוך',4,'num'],[['ב. מצאו את ',{math:'k'},'.'],-2,'num']],hint:'נקודת החיתוך נמצאת על שני הישרים. הציבו x = 3 בישר שמשוואתו ידועה במלואה.',steps:['y = −3 + 7 = 4','4 = 2 · 3 + k  ⇒  k = −2']}},
+11:{target:'tab-practice',item:{paragraphs:[['הישר ',{math:'y = mx + 6'},' יורד, ויוצר עם הצירים משולש ששטחו ',{math:'18'},'.']],fields:[[['א. מהו שיעור ה־',{math:'x'},' של החיתוך עם ציר x?'],6,'num'],['ב. משוואת הישר','y=-x+6','eq']],hint:'הגובה הוא החיתוך עם ציר y (6). מצאו את הבסיס מנוסחת השטח, ואז את השיפוע.',steps:['18 = (בסיס · 6) / 2  ⇒  בסיס = 6','הישר יורד ו-b > 0  ⇒  החיתוך עם ציר x הוא (6, 0)','0 = 6m + 6  ⇒  m = −1','y = −x + 6']}},
+12:{target:'panel-summary',item:{paragraphs:[['ישר יורד חותך את ציר y בנקודה ',{math:'(0, 6)'},', ויוצר עם הצירים משולש ששטחו ',{math:'9'},'.']],fields:[['א. משוואת הישר','y=-2x+6','eq'],['ב. תחום השליליות (כתבו אי־שוויון עם x)','x>3','domain']],hint:'מצאו מהשטח את נקודת החיתוך עם ציר x. אחר כך חשבו שיפוע וחשבו היכן ישר יורד שלילי.',steps:['9 = (בסיס · 6) / 2  ⇒  בסיס = 3,  החיתוך עם ציר x: (3, 0)','m = (0 − 6) / (3 − 0) = −2','y = −2x + 6','יורדת  ⇒  שלילית מימין לנקודת האפס:  x > 3']}}
+};
+
+// Isolate each mathematical expression from the surrounding Hebrew direction.
+function appendInline(parent,parts){for(const part of Array.isArray(parts)?parts:[parts]){if(typeof part==='string')parent.append(document.createTextNode(part));else{const math=document.createElement('bdi');math.dir='ltr';math.className='exercise-math';math.textContent=part.math;parent.append(math)}}}
+const clean=v=>String(v).replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[−–]/g,'-');
+// 'x<6' is also accepted as '6>x'.
+function domainOk(val,answer){const m=answer.match(/^x([<>]=?)(-?[\d.]+)$/);const flip={'<':'>','>':'<','<=':'>=','>=':'<='};const forms=m?[answer,m[2]+flip[m[1]]+'x']:[answer];return forms.includes(clean(val))}
+
+/* One exercise card. taskId is what the course shell records when it is solved. */
+function renderItem(item,title,taskId,idBase){const a=document.createElement('article');const h3=document.createElement('h3');h3.textContent=title;const inputs=[],fieldFeedback=[];a.append(h3);
+for(const parts of item.paragraphs||[item.q]){const p=document.createElement('p');appendInline(p,parts);a.append(p)}
+if(item.table){const table=document.createElement('table');table.className='exercise-value-table';table.dir='ltr';const caption=document.createElement('caption');caption.dir='rtl';caption.textContent=item.table.caption;table.append(caption);const body=document.createElement('tbody');for(const values of item.table.rows){const row=document.createElement('tr');values.forEach((value,j)=>{const cell=document.createElement(j===0?'th':'td');if(j===0)cell.scope='row';cell.textContent=value;row.append(cell)});body.append(row)}table.append(body);a.append(table)}
+item.fields.forEach(([label,answer,type],j)=>{const l=document.createElement('label');const prompt=document.createElement('span');prompt.className='exercise-prompt';appendInline(prompt,label);l.append(prompt);const input=document.createElement('input');input.id=`${idBase}-${j}`;input.autocomplete='off';input.spellcheck=false;if(type==='num')input.inputMode='text';l.htmlFor=input.id;input.dir=type==='text'?'rtl':'ltr';const status=document.createElement('span');status.id=input.id+'-feedback';status.className='exercise-field-feedback';status.hidden=true;input.setAttribute('aria-describedby',status.id);l.append(input,status);a.append(l);inputs.push(input);fieldFeedback.push(status)});
+const hint=document.createElement('details');const hs=document.createElement('summary');hs.textContent='💡 רמז';const hp=document.createElement('p');hp.textContent=item.hint;hint.append(hs,hp);const check=document.createElement('button');check.textContent='בדיקת תשובות';const fb=document.createElement('p');fb.className='extra-feedback';fb.hidden=true;fb.setAttribute('role','status');let attempts=0;
+const solution=document.createElement('details');solution.hidden=true;solution.className='solution';const ss=document.createElement('summary');ss.textContent='הצגת פתרון בשלבים';solution.append(ss);item.steps.forEach(s=>{const line=document.createElement('span');line.className='mathline';line.textContent=s;solution.append(line)});
+check.onclick=()=>{const wrong=[],empty=[];const complete=inputs.every(input=>input.value.trim());if(complete)attempts++;
+item.fields.forEach(([label,answer,type],j)=>{const val=inputs[j].value.trim();const status=fieldFeedback[j];status.hidden=false;
+if(!val){empty.push(j);inputs[j].removeAttribute('aria-invalid');status.textContent='טרם הוזנה תשובה.';status.style.color='#526477';return}
+const ok=type==='eq'?CourseMath.equivalent(val,answer):type==='num'?CourseMath.near(CourseMath.number(val),answer):type==='domain'?domainOk(val,answer):val===answer;
+inputs[j].setAttribute('aria-invalid',String(!ok));status.textContent=ok?'התשובה נכונה.':type==='eq'&&!val.includes('=')?'כתבו משוואה מלאה, הכוללת סימן שוויון.':'בדקו שוב את התשובה. אפשר להיעזר ברמז.';status.style.color=ok?'#175d3c':'#922424';if(!ok)wrong.push(j)});
+fb.hidden=false;const allCorrect=!wrong.length&&!empty.length;fb.style.background=allCorrect?'#e9fbf2':'#fff0f0';fb.style.color=allCorrect?'#175d3c':'#922424';
+fb.textContent=allCorrect?'כל התשובות נכונות. השוו גם את דרך הפתרון שלכם לפתרון בשלבים.':empty.length?'השלימו את השדות הריקים ובדקו שוב. ליד התשובות שהזנתם מופיע משוב.':'בדקו את הסעיפים שסומנו ונסו שוב. התשובות הנכונות נשמרו.';
+solution.hidden=!allCorrect&&attempts<2;if(allCorrect)window.CourseProgress?.report(taskId);else if(wrong.length)window.CourseProgress?.wrong(taskId)};
+inputs.forEach((input,j)=>input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');fieldFeedback[j].hidden=true;fb.hidden=true}));a.append(hint,check,fb,solution);return a}
+
+function section(heading,introText,cls){const s=document.createElement('section');s.className=cls;const h=document.createElement('h2');h.textContent=heading;const intro=document.createElement('p');intro.textContent=introText;s.append(h,intro);return s}
+
+const data=bank[n];
+if(data){const target=document.getElementById(data.target);if(target){const s=section(n===12?'מחברים בין הכלים':'מתרגלים באופן עצמאי','כתבו במחברת פתרון מסודר, ואז הזינו את התשובות. אפשר להיעזר ברמז ולנסות שוב.','extra-practice');
+ data.items.forEach((item,i)=>s.append(renderItem(item,`משימה ${i+1}`,`extra-${i}`,`extra-${n}-${i}`)));target.append(s)}}
+
+const ch=challenges[n];
+if(ch){const target=document.getElementById(ch.target);if(target){const s=section('⭐ שאלת אתגר','שאלה למי שרוצה להעמיק. היא לא חובה כדי לסיים את הפרק. נסו לבד לפני שפותחים את הרמז.','extra-practice challenge-practice');
+ s.style.borderTop='3px solid #d9a400';s.style.marginTop='28px';s.style.paddingTop='12px';
+ s.append(renderItem(ch.item,'אתגר','challenge',`challenge-${n}`));target.append(s)}}
+})();
+</script>
+<script>'use strict';
+/* רמזים ופתרונות מודרכים לשאלות התרגול בפרקים.
+   מוצגים מתחת לשאלה: הרמז אחרי 2 טעויות באותה שאלה, הפתרון המודרך אחרי 4.
+   (בפרק 3 יש ניסיון אחד לכל שאלה, ולכן ההסבר מופיע מיד אחרי טעות.)
+   טקסט בין `גרשיים הפוכים` מוצג כביטוי מתמטי משמאל לימין.
+   פרקים 2, 5, 6, 7 ושאלות "מתרגלים באופן עצמאי" כבר כוללים רמזים משלהם. */
+window.LFC_HINTS={
+1:{
+ q1:{hint:'דמיינו קו אנכי שזז לאורך כל ציר x. אם יש מקום שבו הקו פוגש את הגרף ביותר מנקודה אחת, הגרף אינו פונקציה.',
+  steps:['בודקים כל גרף בנפרד ומעבירים עליו קווים אנכיים.','גרף שקו אנכי חותך בשתי נקודות (כמו מעגל, או קו אנכי) אינו פונקציה.','מסמנים את כל הגרפים שבהם כל קו אנכי חותך לכל היותר פעם אחת. יש שלושה כאלה.']},
+ q2:{hint:'קוראים כל גרף משמאל לימין. ישר יורד הולך למטה ככל שמתקדמים ימינה. ישר אופקי אינו יורד: הוא קבוע.',
+  steps:['מסתכלים רק על הקווים הישרים.','לכל ישר שואלים: כשזזים ימינה, הוא עולה, יורד או נשאר באותו גובה?','מסמנים את שני הישרים שיורדים.']},
+ q3:{hint:'שימו את האצבע על הקצה השמאלי של הקו והזיזו אותה ימינה לאורכו. האצבע עולה או יורדת?',
+  steps:['כשמתקדמים ימינה לאורך הקו, הוא יורד.','לכן זו פונקציה קווית יורדת.']},
+ q4:{hint:'בפונקציה, לכל קלט יש פלט אחד ויחיד. כאן לקלט `x = 3` יש שני פלטים.'}
+},
+3:{
+ q1:{hint:'השיפוע הוא המספר שמוכפל ב-x: במשוואה `y = 4x` השיפוע הוא `m = 4`. שיפוע חיובי פירושו פונקציה עולה.'},
+ q2:{hint:'בודקים כל נקודה בהצבה. עבור `x = 2`: `y = −2·2 = −4` ✓. עבור `x = −2`: `y = −2·(−2) = 4` ✓. עבור `x = 0` מתקבל `y = 0` ולא 2. לכן ב׳ ו-ג׳ נכונות.'},
+ q3:{hint:'ככל שהשיפוע (בערך מוחלט) גדול יותר, הישר תלול יותר. `4 > 3`, ולכן הגרף של `y = 4x` תלול יותר.'},
+ q4:{hint:'`y = −x` זה בעצם `y = −1·x`. המספר שמוכפל ב-x הוא `−1`, ולכן `m = −1`.'},
+ q5:{hint:'פונקציה מהצורה `y = mx` יורדת כאשר השיפוע שלילי. רק ב-`y = −3x` השיפוע שלילי.'}
+},
+4:{
+ wu1:{hint:'השיפוע הוא המספר שמוכפל ב-x, יחד עם הסימן שלפניו. סדר האיברים לא משנה.',steps:['`y = 10 − 3x` זה אותו דבר כמו `y = −3x + 10`.','המספר שמוכפל ב-x הוא `−3`, ולכן `m = −3`.']},
+ wu2:{hint:'b הוא המספר שעומד לבד, בלי x.',steps:['ב-`y = 5x + 7` המספר שעומד לבד הוא 7.','לכן `b = 7`.']},
+ 'ans-g1':{hint:'קודם מוצאים את b: איפה הישר חותך את ציר y? אחר כך בונים מדרגה: כמה הישר עולה או יורד כשזזים יחידה אחת ימינה?',steps:['הישר חותך את ציר y ב-`(0, −4)`, ולכן `b = −4`.','בכל צעד ימינה הישר עולה 2, ולכן `m = 2`.','`y = 2x − 4`']},
+ 'ans-g2':{hint:'קודם מוצאים את b: איפה הישר חותך את ציר y? אחר כך בונים מדרגה: כמה הישר עולה או יורד כשזזים יחידה אחת ימינה?',steps:['הישר חותך את ציר y ב-`(0, 3)`, ולכן `b = 3`.','בכל צעד ימינה הישר יורד 1, ולכן `m = −1`.','`y = −x + 3`']},
+ 'ans-g3':{hint:'כשהשיפוע הוא שבר, כדאי לבנות מדרגה רחבה יותר: כמה הישר עולה כשזזים 2 יחידות ימינה?',steps:['הישר חותך את ציר y ב-`(0, 1)`, ולכן `b = 1`.','כשזזים 2 ימינה הישר עולה 1, ולכן `m = 1/2 = 0.5`.','`y = 0.5x + 1`']},
+ 'ans-g4':{hint:'קודם מוצאים את b: איפה הישר חותך את ציר y? שימו לב אם הנקודה מעל הראשית או מתחתיה.',steps:['הישר חותך את ציר y ב-`(0, −2)`, ולכן `b = −2`.','בכל צעד ימינה הישר יורד 2, ולכן `m = −2`.','`y = −2x − 2`']},
+ 'ans-t1':{hint:'בדקו בכמה y משתנה בכל פעם ש-x גדל ב-1. את b מוצאים בעמודה שבה `x = 0`.',steps:['y גדל ב-3 בכל צעד, ולכן `m = 3`.','כאשר `x = 0`, `y = 5`, ולכן `b = 5`.','`y = 3x + 5`']},
+ 'ans-t2':{hint:'שימו לב: x גדל ב-2 בכל פעם, לא ב-1. השיפוע הוא השינוי ב-y חלקי השינוי ב-x.',steps:['`Δy = 4`, `Δx = 2`, ולכן `m = 4 / 2 = 2`.','כאשר `x = 0`, `y = −1`, ולכן `b = −1`.','`y = 2x − 1`']},
+ 'ans-t3':{hint:'y קטן בכל צעד, אז השיפוע שלילי. כמה x גדל בכל צעד?',steps:['`Δy = −3`, `Δx = 3`, ולכן `m = −3 / 3 = −1`.','כאשר `x = 0`, `y = 10`, ולכן `b = 10`.','`y = −x + 10`']},
+ 'ans-t4':{hint:'חשבו שינוי ב-y חלקי שינוי ב-x. מה קורה ל-y כש-`x = 0`?',steps:['`Δy = 10`, `Δx = 5`, ולכן `m = 2`.','כאשר `x = 0`, `y = 0`, ולכן `b = 0`.','`y = 2x`']},
+ 'ans-s1':{hint:'מה שמשלמים על כל דקה הוא m. התשלום הקבוע, שמשלמים גם בלי לדבר בכלל, הוא b.',steps:['על כל דקה משלמים 0.5 ₪, ולכן `m = 0.5`.','התשלום הקבוע הוא 30 ₪, ולכן `b = 30`.','`y = 0.5x + 30`']},
+ 'ans-s2':{hint:'כמות המים קטנה עם הזמן. איזה סימן יהיה לשיפוע?',steps:['בכל דקה יוצאים 20 ליטר, ולכן `m = −20`.','בהתחלה יש 500 ליטר, ולכן `b = 500`.','`y = −20x + 500`']},
+ 'ans-s3':{hint:'מה מתווסף בכל שבוע (m), וכמה כסף היה בהתחלה (b)?',steps:['בכל שבוע מתווספים 50 ₪, ולכן `m = 50`.','בהתחלה יש 200 ₪, ולכן `b = 200`.','`y = 50x + 200`']}
+},
+8:{
+ q1:{hint:'בנקודת האפס `y = 0`. מציבים 0 במקום y ופותרים את המשוואה.',steps:['`0 = 10 − 2x`','`2x = 10`','`x = 5`','נקודת האפס: `(5, 0)`']},
+ q2:{hint:'מציבים `y = 0`. שימו לב שהתשובה יכולה להיות שבר או מספר שלילי.',steps:['`0 = 4x + 6`','`4x = −6`','`x = −1.5`','נקודת האפס: `(−1.5, 0)`']},
+ q3:{hint:'מציבים `y = 0` ומעבירים את 7 לאגף השני.',steps:['`0 = x − 7`','`x = 7`','נקודת האפס: `(7, 0)`']},
+ q4:{hint:'מציבים `y = 0`. איזה מספר כפול 3- נותן 0?',steps:['`0 = −3x`','`x = 0`','נקודת האפס: `(0, 0)`. הישר עובר בראשית הצירים.']},
+ q5:{hint:'חפשו את הנקודה שבה הישר חוצה את ציר x. בנקודה הזו `y = 0`.',steps:['הישר חוצה את ציר x כאשר `x = 4`.','נקודת האפס: `(4, 0)`']},
+ q6:{hint:'`y = 5` הוא ישר אופקי. האם הוא מגיע אי פעם לגובה 0?',steps:['לכל ערך של x מתקבל `y = 5`.','y אף פעם לא שווה 0, ולכן לישר אין נקודת אפס.']}
+},
+9:{
+ q1:{hint:'ישר עולה נמצא מתחת לציר x משמאל לנקודת האפס, ומעליו מימין לה.',steps:['הישר עולה ונקודת האפס היא `(2, 0)`.','מימין לנקודת האפס הישר מעל ציר x.','תחום החיוביות: `x > 2`']},
+ q2:{hint:'ישר יורד נמצא מעל ציר x משמאל לנקודת האפס, ומתחתיו מימין לה.',steps:['הישר יורד ונקודת האפס היא `(3, 0)`.','מימין לנקודת האפס הישר מתחת לציר x.','תחום השליליות: `x > 3`']},
+ q3:{hint:'קודם מוצאים את נקודת האפס (מציבים `y = 0`). אחר כך משתמשים במגמה: ישר עולה חיובי מימין לנקודת האפס.',steps:['`0 = 2x − 10`, ולכן `x = 5`.','נקודת האפס: `(5, 0)`','`m = 2 > 0`, ולכן הפונקציה עולה.','תחום החיוביות: `x > 5`']},
+ q4:{hint:'קודם מוצאים את נקודת האפס (מציבים `y = 0`). אחר כך משתמשים במגמה: ישר יורד שלילי מימין לנקודת האפס.',steps:['`0 = −3x + 12`, ולכן `x = 4`.','נקודת האפס: `(4, 0)`','`m = −3 < 0`, ולכן הפונקציה יורדת.','תחום השליליות: `x > 4`']},
+ q5:{hint:'"מתחת למים" פירושו `y < 0`, כלומר תחום השליליות. מצאו את נקודת האפס ואת המגמה.',steps:['`0 = −5x + 20`, ולכן `x = 4`.','השיפוע שלילי, ולכן הפונקציה יורדת.','הצוללת מתחת למים כאשר `x > 4`.']},
+ q6:{hint:'לכל גרף בדקו: הוא עולה או יורד? התחום הצבוע מעל ציר x (חיוביות) או מתחתיו (שליליות)? נקודת האפס `x = 2` היא הגבול בין התחומים.'},
+ q7:{hint:'בפונקציה `y = 6`, y תמיד שווה 6. האם 6 יכול להיות שלילי?',steps:['לכל ערך של x מתקבל `y = 6`, שהוא מספר חיובי.','הפונקציה אף פעם לא שלילית.']}
+},
+10:{
+ q1:{hint:'משווים את שני הביטויים: `3x − 2 = x + 4`. מעבירים את ה-x לאגף אחד ואת המספרים לאגף השני.',steps:['`3x − 2 = x + 4`','`3x − x = 4 + 2`','`2x = 6`, ולכן `x = 3`.','מציבים באחת המשוואות: `y = 3 + 4 = 7`.','נקודת החיתוך: `(3, 7)`']},
+ q2:{hint:'משווים: `−2x + 10 = 2x − 2`. שימו לב לסימנים כשמעבירים אגפים.',steps:['`−2x + 10 = 2x − 2`','`10 + 2 = 2x + 2x`','`12 = 4x`, ולכן `x = 3`.','`y = 2·3 − 2 = 4`','נקודת החיתוך: `(3, 4)`']},
+ q3:{hint:'כמות המים שווה כאשר שתי המשוואות נותנות אותו y. משווים: `−5x + 50 = 3x + 10`.',steps:['`−5x + 50 = 3x + 10`','`50 − 10 = 3x + 5x`','`40 = 8x`, ולכן `x = 5` (דקות).','`y = 3·5 + 10 = 25` (ליטרים).']},
+ q4:{hint:'השוו את השיפועים של שני הישרים. מה קורה כשלשני ישרים יש אותו שיפוע?',steps:['לשני הישרים אותו שיפוע: 4.','החיתוך עם ציר y שונה (7 ו-2-), ולכן אלה שני ישרים מקבילים.','לישרים מקבילים אין נקודת חיתוך.']},
+ q5:{hint:'משווים: `x − 1 = −3x + 7`.',steps:['`x − 1 = −3x + 7`','`x + 3x = 7 + 1`','`4x = 8`, ולכן `x = 2`.','`y = 2 − 1 = 1`','נקודת החיתוך: `(2, 1)`']}
+},
+11:{
+ q1:{hint:'חיתוך עם ציר x: מציבים `y = 0`. חיתוך עם ציר y: מציבים `x = 0`. הבסיס והגובה הם המרחקים של נקודות החיתוך מראשית הצירים.',steps:['חיתוך עם ציר x: `0 = −3x + 9`, ולכן `(3, 0)`.','חיתוך עם ציר y: `(0, 9)`','בסיס 3, גובה 9.','`S = 3·9 / 2 = 13.5`']},
+ q2:{hint:'קודם מוצאים את נקודת החיתוך של הישרים. הבסיס הוא הקטע על ציר y בין שתי נקודות החיתוך עם הציר, והגובה הוא המרחק של נקודת החיתוך מציר y.',steps:['`x + 3 = −x + 7`, ולכן `x = 2` ו-`y = 5`. נקודת החיתוך: `(2, 5)`.','הישרים חותכים את ציר y ב-`(0, 3)` וב-`(0, 7)`. הבסיס: `7 − 3 = 4`.','הגובה: המרחק של `(2, 5)` מציר y הוא 2.','`S = 4·2 / 2 = 4`']},
+ q3:{hint:'שטח משולש = בסיס × גובה ÷ 2. מה קורה לתוצאה אם מכפילים רק את הגובה?',steps:['משולש א׳: `S = 4·3 / 2 = 6`','משולש ב׳: `S = 4·6 / 2 = 12`','12 זה פי 2 מ-6, ולכן השטח גדל פי 2.']}
+},
+12:{
+ graph:{hint:'חפשו היכן הישר חוצה כל אחד מהצירים. את השיפוע מחשבים במדרגה בין שתי נקודות החיתוך.',steps:['חיתוך עם ציר y: `(0, −4)`','חיתוך עם ציר x: `(2, 0)`','`m = (0 − (−4)) / (2 − 0) = 4 / 2 = 2`']},
+ mini:{hint:'m הוא המספר שמוכפל ב-x, b הוא המספר שעומד לבד. סימן השיפוע קובע את המגמה.',steps:['ב-`y = −4x + 8`: `m = −4`, `b = 8`.','`m < 0`, ולכן הפונקציה יורדת.','חיתוך עם ציר y: `(0, 8)`']},
+ mistake:{hint:'בדקו בעצמכם כל שורה: הציבו `x = 0` ו-`y = 0` במשוואה `y = 3x + 6` והשוו לתעודה.',steps:['`0 = 3x + 6`, ולכן `x = −2`.','החיתוך הנכון עם ציר x הוא `(−2, 0)`. השורה שכתוב בה משהו אחר היא הטעות.']}
+}
+};
+</script>
+<script>'use strict';
+/* Reports practice results to the course shell, and adds graded help after repeated mistakes.
+   Does not change any content or checking logic: each existing check function is wrapped, runs exactly
+   as before, and only afterwards the result is read.
+   - solved task      → 'lfc-task'  (once)
+   - wrong attempt    → 'lfc-wrong' (every time; the teacher's report shows chapters with many mistakes)
+   - after 2 mistakes in a task a hint appears under it, after 4 a guided solution (texts: js-hints). */
+(()=>{
+const chapter=Number(window.LFC_CHAPTER);
+if(!chapter)return;
+const inShell=window.parent!==window;
+const sent=new Set();
+const wrongCount={};
+function post(msg){if(inShell)window.parent.postMessage(Object.assign({chapter},msg),'*')} /* the chapter is an about:srcdoc frame: its location.origin is "null", so target '*' (only task ids are sent) */
+function report(task){if(!task||sent.has(task))return;sent.add(task);post({type:'lfc-task',task})}
+function wrong(task){if(!task||sent.has(task))return;wrongCount[task]=(wrongCount[task]||0)+1;post({type:'lfc-wrong',task});help(task,wrongCount[task])}
+window.CourseProgress={report,wrong};
+
+/* ---------- reading the existing feedback ---------- */
+const elOf=id=>typeof id==='string'?document.getElementById(id):id;
+// Success styles differ between chapters.
+function good(id){const el=elOf(id);if(!el)return false;const cls=el.className||'';const st=el.getAttribute('style')||'';
+ if(/\b(bad|show-bad|wrong|incorrect)\b|rose-\d/.test(cls)||/var\(--bad/.test(st))return false;
+ return /\b(good|show-good|correct)\b|emerald-\d/.test(cls)||/var\(--good/.test(st)}
+// A real wrong answer (not "please fill in the fields").
+function isBad(id){const el=elOf(id);if(!el)return false;const cls=el.className||'';const st=el.getAttribute('style')||'';
+ if(/מלאו|השלימו|טרם|הזינו|בחרו/.test(el.textContent||''))return false;
+ return /\b(bad|show-bad|wrong|incorrect)\b|rose-\d/.test(cls)||/var\(--bad/.test(st)}
+function wrap(name,o){const orig=window[name];if(typeof orig!=='function')return;
+ window[name]=function(...args){let k,b;try{k=o.key?o.key(args):name;b=o.before?o.before(args):undefined}catch{}
+  const result=orig.apply(this,args);
+  try{if(k){if(o.ok(args,b))report(k);else if(o.bad&&o.bad(args,b))wrong(k)}}catch{}
+  return result}}
+function wrapAllChecks(after){Object.keys(window).filter(n=>/^check/.test(n)&&typeof window[n]==='function').forEach(name=>{const orig=window[name];window[name]=function(...args){const r=orig.apply(this,args);try{after()}catch{}return r}})}
+const g=v=>{try{return v()}catch{return undefined}};
+// Tasks tracked by a state object (chapters 8–11): solved when the state says so, wrong when the feedback is red.
+const byState=(state,task,fb)=>({key:()=>task,ok:()=>g(state)?.[task]===true,before:()=>g(state)?.[task]===true,bad:(a,was)=>!was&&isBad(fb)});
+
+/* ---------- graded help ---------- */
+const HINTS=(window.LFC_HINTS||{})[chapter]||{};
+const ONE_SHOT=chapter===3; // the chapter 3 quiz gives one try per question: explain right away
+const FB={
+ 1:t=>t+'-feedback',3:()=>'quizFb',4:t=>t+'-fb',8:t=>t==='q6'?'thinking-fb':t+'-fb',
+ 9:t=>'fb-'+t,10:t=>'fb-'+t,11:t=>'fb-'+t,
+ 12:t=>({graph:'fb-sum-graph',mini:'fb-mini-id',mistake:'fb-mistake'})[t]||('fb-q'+t.replace('quick',''))
+};
+// `x = 2` inside a text becomes a left-to-right math island, so it reads correctly inside Hebrew.
+function rich(parent,text){String(text).split('`').forEach((part,i)=>{if(!part)return;if(i%2){const m=document.createElement('bdi');m.dir='ltr';m.className='lfc-math';m.textContent=part;parent.append(m)}else parent.append(document.createTextNode(part))})}
+function style(){if(document.getElementById('lfc-help-style'))return;const s=document.createElement('style');s.id='lfc-help-style';
+ s.textContent='.lfc-help{margin:10px 0 4px;padding:12px 16px;border-radius:12px;background:#fff8e6;border:1px solid #f0d58c;color:#4d3a00;line-height:1.7;text-align:right;font-size:.97em}'+
+ '.lfc-help p{margin:0 0 6px}.lfc-help details{margin-top:6px}.lfc-help summary{cursor:pointer;font-weight:700;color:#7a5600}'+
+ '.lfc-help ol{margin:8px 0 0;padding-inline-start:22px}.lfc-help li{margin:3px 0}.lfc-help .lfc-math{font-weight:600;white-space:nowrap}.lfc-help .lfc-soon{color:#7d6a3a;font-size:.92em}';
+ document.head.append(s)}
+function help(task,n){
+ const h=HINTS[task];if(!h)return;
+ const showHint=ONE_SHOT?n>=1:n>=2, showSteps=!!h.steps&&(ONE_SHOT?n>=1:n>=4);
+ if(!showHint)return;
+ const fb=document.getElementById(FB[chapter]?.(task)||'');if(!fb)return;
+ style();
+ let box=document.getElementById('lfc-help-'+task);
+ if(!box){box=document.createElement('div');box.id='lfc-help-'+task;box.className='lfc-help';box.setAttribute('role','note');fb.insertAdjacentElement('afterend',box)}
+ box.textContent='';
+ if(h.hint){const p=document.createElement('p');rich(p,(ONE_SHOT?'💡 הסבר: ':'💡 רמז: ')+h.hint);box.append(p)}
+ if(showSteps){
+  const d=document.createElement('details');if(ONE_SHOT)d.open=true;const s=document.createElement('summary');s.textContent='פתרון מודרך, שלב אחר שלב';d.append(s);
+  const ol=document.createElement('ol');h.steps.forEach(step=>{const li=document.createElement('li');rich(li,step);ol.append(li)});d.append(ol);box.append(d);
+ }else if(h.steps){const p=document.createElement('p');p.className='lfc-soon';p.textContent='אם עדיין קשה, אחרי עוד כמה ניסיונות יופיע כאן פתרון מודרך.';box.append(p)}
+}
+
+// Chapter state shared with the shell (tasks already saved, mistakes so far), used where a count continues between visits.
+let known=[];
+window.addEventListener('message',e=>{if(e.source!==window.parent)return;const d=e.data;if(!d||d.type!=='lfc-state')return;
+ if(Array.isArray(d.done)){known=d.done.slice();known.forEach(t=>sent.add(t))}
+ if(d.wrong&&typeof d.wrong==='object')Object.entries(d.wrong).forEach(([t,n])=>{n=Number(n)||0;wrongCount[t]=Math.max(wrongCount[t]||0,n);if(!ONE_SHOT&&!sent.has(t))help(t,wrongCount[t])});
+});
+
+const C={
+1(){['1','2','3','4'].forEach(n=>wrap('checkQ'+n,{key:()=>'q'+n,ok:()=>good('q'+n+'-feedback'),bad:()=>isBad('q'+n+'-feedback')}))},
+2(){wrap('checkPracticeAnswer',{key:()=>'q'+(g(()=>currentQIndex)+1),ok:()=>good('practiceFb'),bad:()=>isBad('practiceFb')})},
+3(){wrap('checkAns',{key:()=>'q'+(g(()=>currentQ)+1),before:()=>g(()=>quizData[currentQ]),ok:(args,q)=>{const a=q&&q.ans;return(Array.isArray(a)?a:[a]).includes(args[0])},bad:(args,q)=>!!q})},
+4(){wrap('checkWarmup',{key:a=>'wu'+a[0],ok:a=>good('wu'+a[0]+'-fb'),bad:a=>isBad('wu'+a[0]+'-fb')});wrap('checkSpecificEq',{key:a=>a[0],ok:a=>good(a[0]+'-fb'),bad:a=>isBad(a[0]+'-fb')})},
+5(){wrap('checkBtnQ',{key:a=>'trans'+a[0],ok:a=>a[1]===true,bad:a=>a[1]===false});wrap('checkGraphQ',{key:()=>'trans2',ok:a=>a[1]===true,bad:a=>a[1]===false});wrap('checkTableInput',{key:()=>'trans3',ok:()=>good('fb-trans-3'),bad:()=>isBad('fb-trans-3')});wrap('checkMatch',{key:()=>'match',ok:()=>g(()=>matchesFound)>=4});wrap('checkColorMatches',{key:()=>'colors',ok:()=>good('color-match-fb'),bad:()=>isBad('color-match-fb')})},
+6(){const orig=window.checkGenQuiz;if(typeof orig==='function')window.checkGenQuiz=function(...a){const right=a[0]===g(()=>currentAns);const r=orig.apply(this,a);const n=[1,2,3,4,5].find(i=>!sent.has('quiz-'+i));if(n){if(right)report('quiz-'+n);else wrong('quiz-'+n)}return r}},
+7(){wrap('checkGraphQ',{key:a=>'p'+a[0],ok:a=>good(a[5]),bad:a=>isBad(a[5])});['checkStepSlopePoint','checkStepTwoPoints'].forEach(f=>wrap(f,{key:a=>'q'+a[0],ok:a=>good(`q${a[0]}-feed`),bad:a=>isBad(`q${a[0]}-feed`)}))},
+8(){const st=()=>practiceState;
+ wrap('checkPractice',{key:a=>a[0],ok:a=>g(st)?.[a[0]]===true,before:a=>g(st)?.[a[0]]===true,bad:(a,was)=>!was&&isBad(a[0]+'-fb')});
+ wrap('checkThinking',byState(st,'q6','thinking-fb'));
+ wrapAllChecks(()=>Object.entries(practiceState).forEach(([k,v])=>v===true&&report(k)))},
+9(){const st=()=>pracState;
+ ['checkMcq','checkOpenQ'].forEach(f=>wrap(f,{key:a=>'q'+a[0],ok:a=>g(st)?.['q'+a[0]]===true,before:a=>g(st)?.['q'+a[0]]===true,bad:(a,was)=>!was&&isBad('fb-q'+a[0])}));
+ wrap('checkQ6',byState(st,'q6','fb-q6'));
+ wrapAllChecks(()=>Object.entries(pracState).forEach(([k,v])=>v===true&&report(k)))},
+10(){const st=()=>pracState;
+ [1,2,3,5].forEach(n=>wrap('checkQ'+n,byState(st,'q'+n,'fb-q'+n)));wrap('checkMcq',byState(st,'q4','fb-q4'));
+ wrapAllChecks(()=>Object.entries(pracState).forEach(([k,v])=>v===true&&report(k)))},
+11(){const st=()=>({q1:q1Done,q2:q2Done,q3:q3Done});
+ wrap('checkQ1',byState(st,'q1','fb-q1'));wrap('checkQ2',byState(st,'q2','fb-q2'));wrap('checkMcq',byState(st,'q3','fb-q3'));
+ wrapAllChecks(()=>{if(q1Done)report('q1');if(q2Done)report('q2');if(q3Done)report('q3')})},
+12(){wrap('checkSummaryGraph',{key:()=>'graph',ok:()=>good('fb-sum-graph'),bad:()=>isBad('fb-sum-graph')});wrap('checkMiniId',{key:()=>'mini',ok:()=>good('fb-mini-id'),bad:()=>isBad('fb-mini-id')});wrap('checkMistake',{key:()=>'mistake',ok:a=>a[0]===4,bad:a=>a[0]!==4});wrap('checkQuickQ',{key:a=>'quick'+a[0],ok:a=>a[1]===true,bad:a=>a[1]===false})}
+};
+C[chapter]?.();
+if(inShell)window.parent.postMessage({type:'lfc-ready',chapter},'*');
+})();
+</script>
+</body>
+</html>
